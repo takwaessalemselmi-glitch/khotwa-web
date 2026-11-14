@@ -4,23 +4,45 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
-<title>Accueil | Khotwa</title>
+<title>Khotwa | Plateforme d'orientation</title>
 </head>
 <body>
 <main>
   <section class="hero">
-    <h1 id="hello">Trouve ta voie universitaire en Tunisie</h1>
+    <h1 id="hello">Trouve ta <mark>voie</mark> universitaire en Tunisie</h1>
+    <svg class="swirl" viewBox="0 0 520 70" aria-hidden="true"><path d="M8 38C120 8 330 6 512 24"/><path d="M60 46C20 40 8 62 34 66C62 70 70 44 44 38"/></svg>
     <p>De ton Bac jusqu'au Master : orientation, concours et démarches (Bourse, Foyer, CTI).</p>
-    <a class="btn" href="niveau.html">Commencer mon orientation</a>
+    <form class="pill" id="go">
+      <label class="sr" for="lvl">Mon niveau</label>
+      <select id="lvl"><option value="">Je suis en…</option><option value="bac">Bac</option><option value="prepa">Prépa</option><option value="licence">Licence</option></select>
+      <button class="btn" type="submit">Commencer</button>
+    </form>
   </section>
+
+  <section class="stats" aria-label="Khotwa en chiffres">
+    <div><strong id="st1">–</strong><span>dossiers de papiers</span></div>
+    <div><strong id="st2">–</strong><span>offres et concours</span></div>
+    <div><strong id="st3">–</strong><span>astuces d'étudiants</span></div>
+  </section>
+
+  <h2 class="sec-title">Trois portes vers ton avenir</h2>
+  <p class="sec-sub">Bourses, concours et échéances : choisis la voie qui t'intéresse.</p>
   <section class="grid" aria-label="Actualités par catégorie">
-    <a class="card" href="actualites.html#etranger"><h3>Études à l'étranger</h3><p class="muted">Bourses internationales et échanges.</p></a>
-    <a class="card" href="actualites.html#ingenieur"><h3>Licence vers ingénieur</h3><p class="muted">Concours pour rejoindre une école d'ingénieurs.</p></a>
-    <a class="card" href="actualites.html#securite"><h3>Concours sécurité</h3><p class="muted">Chorta, Garde nationale, Douane.</p></a>
+    <a class="card" href="actualites.html#etranger"><span class="tile" aria-hidden="true">🌍</span><h3>Études à l'étranger</h3><p class="muted">Bourses internationales et échanges.</p><span class="j">Voir les offres →</span></a>
+    <a class="card y" href="actualites.html#ingenieur"><span class="tile" aria-hidden="true">🎓</span><h3>Licence vers ingénieur</h3><p class="muted">Concours pour rejoindre une école d'ingénieurs.</p><span class="j">Voir les offres →</span></a>
+    <a class="card" href="actualites.html#securite"><span class="tile" aria-hidden="true">🛡️</span><h3>Concours sécurité</h3><p class="muted">Chorta, Garde nationale, Douane.</p><span class="j">Voir les offres →</span></a>
   </section>
-  <section class="card" id="test">
+
+  <h2 class="sec-title">Tout ce qu'il te faut, au même endroit</h2>
+  <p class="sec-sub">Khotwa t'accompagne de l'orientation jusqu'aux démarches administratives.</p>
+  <a class="feat c-aqua" href="niveau.html"><span class="tile" aria-hidden="true">🧭</span><div><h3>Un parcours selon ton niveau</h3><p>Bac, Prépa ou Licence : calcul du FG, tests et filières qui te correspondent.</p></div><span class="go" aria-hidden="true">→</span></a>
+  <a class="feat c-yellow" href="papiers.html"><span class="tile" aria-hidden="true">📄</span><div><h3>Tes papiers, sans stress</h3><p>CTI, passeport, bourse, foyer : coche chaque étape, ta progression est sauvegardée.</p></div><span class="go" aria-hidden="true">→</span></a>
+  <a class="feat c-pink" href="actualites.html"><span class="tile" aria-hidden="true">📅</span><div><h3>Actualités et échéances</h3><p>Ajoute les dates limites à ton calendrier pour ne rien rater.</p></div><span class="go" aria-hidden="true">→</span></a>
+  <a class="feat c-sky" href="astuces.html"><span class="tile" aria-hidden="true">💡</span><div><h3>Astuces d'étudiants</h3><p>Budget, survie et bons plans, en tounsi et en français.</p></div><span class="go" aria-hidden="true">→</span></a>
+
+  <section class="card" id="test" style="margin-top:40px">
     <h2>Test MBTI : découvre ta personnalité et les métiers qui te vont</h2>
     <div id="qs" aria-live="polite"></div>
   </section>

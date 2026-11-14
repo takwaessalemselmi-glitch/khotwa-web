@@ -1,7 +1,10 @@
+$("#go").onsubmit=e=>{e.preventDefault();const l=$("#lvl").value;location.href="niveau.html"+(l?"?l="+l:"")};
 (async()=>{
   try{
     const me=await Auth.sync();
     if(me)$("#hello").textContent="Bonjour "+me.prenom;
+    const [ck,nw,tp]=await Promise.all([api("/checklists"),api("/news"),api("/tips")]);
+    $("#st1").textContent=ck.length;$("#st2").textContent=nw.length;$("#st3").textContent=tp.length;
     const qz=await api("/quizzes/mbti"),box=$("#qs");
     const show=async t=>{
       const d=await api("/mbtiTypes/"+t);

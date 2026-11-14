@@ -1,3 +1,5 @@
 {"name":"khotwa-web","version":"1.0.0","private":true,
- "scripts":{"api":"json-server --watch db.json --port 3001"},
+ "scripts":{
+  "api":"json-server --watch db.json --port 3001 --static .",
+  "start":"npm install --no-audit --no-fund && npm run api"},
  "devDependencies":{"json-server":"0.17.4"}}

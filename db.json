@@ -3,30 +3,11 @@
     {
       "fg": null,
       "mbti": {
-        "type": "ISTP",
+        "type": "ESTJ",
         "date": "2026-11-14"
       },
-      "test": {
-        "kind": "prepa",
-        "top": [
-          {
-            "n": "Génie électrique et télécoms",
-            "s": 30
-          },
-          {
-            "n": "Génie informatique et data",
-            "s": 30
-          },
-          {
-            "n": "Génie industriel",
-            "s": 30
-          }
-        ],
-        "date": "2026-11-14"
-      },
-      "read": [
-        1
-      ],
+      "test": null,
+      "read": [],
       "nom": "selmi",
       "prenom": "Takwa Essalem",
       "age": 22,
@@ -34,28 +15,13 @@
       "pseudo": "taki",
       "pw": "idkidk",
       "login": "taki",
-      "code": "KH-OXYU-6WA1",
+      "code": "KH-JM1T-S2JU",
       "created": "2026-11-14",
       "id": 1
     }
   ],
-  "progress": [
-    {
-      "userId": 1,
-      "checklistId": 1,
-      "done": [
-        0
-      ],
-      "id": 1
-    }
-  ],
-  "favorites": [
-    {
-      "userId": 1,
-      "newsId": 2,
-      "id": 1
-    }
-  ],
+  "progress": [],
+  "favorites": [],
   "fgFormulas": [
     {
       "id": "mathematiques",
@@ -157,7 +123,7 @@
           "text": "3 دنانير إذا البطاقة في حالة جيدة، 25 دينار إذا متضررة."
         }
       ],
-      "src": "https://services.interieur.gov.tn/wap/ar/docs/demarches/01.html",
+      "src": "https://lien-officiel-a-ajouter",
       "srcLabel": "إدارتي - تجديد بطاقة التعريف",
       "verified": null
     },
@@ -186,7 +152,7 @@
           "text": "20 دينار (معلوم الطابع الجبائي للطلبة)."
         }
       ],
-      "src": "https://services.interieur.gov.tn/wap/fr/docs/demarches/02.html",
+      "src": "https://lien-officiel-a-ajouter",
       "srcLabel": "وزارة الداخلية - إجراءات جواز السفر",
       "verified": null
     },
@@ -214,7 +180,7 @@
           "text": "1000 DT / سنة."
         }
       ],
-      "src": "https://idaraty.tn/procedures/obtenir-la-carte-technologique-internationale-la-poste-personne-physique",
+      "src": "https://lien-officiel-a-ajouter",
       "srcLabel": "إدارتي - الحصول على CTI عبر البريد التونسي",
       "verified": null
     },
@@ -241,7 +207,7 @@
           "text": "ديوان الخدمات الجامعية للشمال (OOUN)."
         }
       ],
-      "src": "https://www.ooun.rnu.tn/web/ar/bourse.html",
+      "src": "https://lien-officiel-a-ajouter",
       "srcLabel": "قائمة وثائق المنحة للطلبة الجدد",
       "verified": null
     },
@@ -260,7 +226,7 @@
       ],
       "infos": [],
       "unit": "étapes",
-      "src": "https://www.ooun.rnu.tn/web/ar/hebergement.html",
+      "src": "https://lien-officiel-a-ajouter",
       "srcLabel": "Source officielle",
       "verified": "2026-11-10"
     },
@@ -279,7 +245,7 @@
       ],
       "infos": [],
       "unit": "étapes",
-      "src": "https://www.idaraty.tn/fr/procedures/obtention-du-carnet-de-soins-etudiant-cnam",
+      "src": "https://lien-officiel-a-ajouter",
       "srcLabel": "Source officielle",
       "verified": "2026-11-10"
     }
