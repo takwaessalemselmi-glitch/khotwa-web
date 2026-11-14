@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<title>Inscription | Khotwa</title>
+</head>
+<body>
+<main style="max-width:520px">
+  <h1>Ton espace Khotwa</h1>
+  <p class="muted">Sans email ni réseau social : un pseudo et un mot de passe suffisent.</p>
+  <div class="tabs" role="group" aria-label="Choisir une action">
+    <button class="tab" data-w="inscription">Inscription</button>
+    <button class="tab" data-w="connexion">Connexion</button>
+  </div>
+  <form id="f-inscription" class="card" novalidate>
+    <label for="s-nom">Nom</label><input type="text" id="s-nom" autocomplete="family-name">
+    <label for="s-prenom">Prénom</label><input type="text" id="s-prenom" autocomplete="given-name">
+    <label for="s-age">Âge</label><input type="number" id="s-age" min="14" max="60">
+    <label for="s-lvl">Mon niveau</label>
+    <select id="s-lvl"><option value="bac">Bac (nouveau bachelier)</option><option value="prepa">Prépa</option><option value="licence">Licence</option></select>
+    <div id="fg-wrap"><h3>Calcule ton score FG tout de suite</h3><p class="muted">Facultatif : tu pourras aussi le faire plus tard dans la page Niveau.</p><div id="fg-box"></div></div>
+    <label for="s-pseudo">Pseudo</label><input type="text" id="s-pseudo" autocomplete="username">
+    <label for="s-pw">Mot de passe (6 caractères minimum)</label><input type="password" id="s-pw" autocomplete="new-password">
+    <label for="s-pw2">Confirmer le mot de passe</label><input type="password" id="s-pw2" autocomplete="new-password">
+    <p id="s-err" class="err" aria-live="polite"></p>
+    <button class="btn" type="submit">Créer mon espace</button>
+  </form>
+  <section id="done" class="card hidden">
+    <h2>Ton espace est prêt</h2>
+    <p>Note ce code de récupération. Il servira à retrouver ton compte si tu oublies ton mot de passe, et il ne sera plus affiché.</p>
+    <p class="code" id="code"></p>
+    <a class="btn" href="dashboard.html">J'ai noté mon code</a>
+  </section>
+  <form id="f-connexion" class="card hidden" novalidate>
+    <label for="c-pseudo">Pseudo</label><input type="text" id="c-pseudo" autocomplete="username">
+    <label for="c-pw">Mot de passe</label><input type="password" id="c-pw" autocomplete="current-password">
+    <p id="c-err" class="err" aria-live="polite"></p>
+    <button class="btn" type="submit">Me connecter</button>
+  </form>
+</main>
+<script src="js/api.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/layout.js"></script>
+<script src="js/quiz.js"></script>
+<script src="js/fg.js"></script>
+<script src="js/inscription.js"></script>
+</body>
+</html>

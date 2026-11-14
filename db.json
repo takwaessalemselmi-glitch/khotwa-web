@@ -1,0 +1,872 @@
+{
+  "users": [
+    {
+      "fg": null,
+      "mbti": {
+        "type": "ISTP",
+        "date": "2026-11-14"
+      },
+      "test": {
+        "kind": "prepa",
+        "top": [
+          {
+            "n": "Génie électrique et télécoms",
+            "s": 30
+          },
+          {
+            "n": "Génie informatique et data",
+            "s": 30
+          },
+          {
+            "n": "Génie industriel",
+            "s": 30
+          }
+        ],
+        "date": "2026-11-14"
+      },
+      "read": [
+        1
+      ],
+      "nom": "selmi",
+      "prenom": "Takwa Essalem",
+      "age": 22,
+      "level": "prepa",
+      "pseudo": "taki",
+      "pw": "idkidk",
+      "login": "taki",
+      "code": "KH-OXYU-6WA1",
+      "created": "2026-11-14",
+      "id": 1
+    }
+  ],
+  "progress": [
+    {
+      "userId": 1,
+      "checklistId": 1,
+      "done": [
+        0
+      ],
+      "id": 1
+    }
+  ],
+  "favorites": [
+    {
+      "userId": 1,
+      "newsId": 2,
+      "id": 1
+    }
+  ],
+  "fgFormulas": [
+    {
+      "id": "mathematiques",
+      "nom": "Mathématiques",
+      "w": {
+        "MG": 4,
+        "M": 2,
+        "SP": 1.5,
+        "F": 1,
+        "Ang": 0.5
+      },
+      "_note": "coefficients d'exemple, à vérifier dans le Guide d'Orientation"
+    },
+    {
+      "id": "sciences-experimentales",
+      "nom": "Sciences expérimentales",
+      "w": {
+        "MG": 4,
+        "M": 1,
+        "SP": 1.5,
+        "SVT": 1.5,
+        "F": 1,
+        "Ang": 0.5
+      }
+    },
+    {
+      "id": "technique",
+      "nom": "Sciences techniques",
+      "w": {
+        "MG": 4,
+        "M": 1.5,
+        "SP": 1.5,
+        "TE": 1.5,
+        "F": 1,
+        "Ang": 0.5
+      }
+    },
+    {
+      "id": "economie-gestion",
+      "nom": "Économie et gestion",
+      "w": {
+        "MG": 4,
+        "Eco": 1.5,
+        "Ge": 1.5,
+        "M": 0.5,
+        "F": 1,
+        "Ang": 0.5
+      }
+    },
+    {
+      "id": "informatique",
+      "nom": "Sciences de l'informatique",
+      "w": {
+        "MG": 4,
+        "M": 1.5,
+        "Inf": 1.5,
+        "SP": 0.5,
+        "F": 1,
+        "Ang": 0.5
+      }
+    },
+    {
+      "id": "lettres",
+      "nom": "Lettres",
+      "w": {
+        "MG": 4,
+        "Ar": 1.5,
+        "Ph": 1.5,
+        "HG": 1,
+        "F": 1,
+        "Ang": 0.5
+      }
+    }
+  ],
+  "checklists": [
+    {
+      "id": 1,
+      "icon": "🪪",
+      "lang": "ar",
+      "title": "تبديل بطاقة التعريف من تلميذ إلى طالب",
+      "heading": "تبديل بطاقة التعريف من تلميذ إلى طالب 🪪",
+      "subtitle": "تحديث الوضعية المهنية لدخول الجامعة.",
+      "intro": "كي تدخل للجامعة، يلزمك تحيّن وضعيتك المهنية في بطاقة التعريف الوطنية.",
+      "steps": [
+        "مضمون ولادة حديث، ما فاتوش 3 أشهر.",
+        "نسخة من بطاقة التعريف الوطنية القديمة مع الأصل.",
+        "3 تصاور شمسية بخلفية بيضاء أو فاتحة.",
+        "شهادة ترسيم جامعي تثبت إنك طالب.",
+        "مطلب تغيير المعطيات المهنية.",
+        "وصل خلاص معلوم الطابع الجبائي."
+      ],
+      "infos": [
+        {
+          "label": "وين تمشي؟",
+          "text": "مركز الأمن أو الحرس الوطني المختص ترابيا."
+        },
+        {
+          "label": "قداش تكلف؟",
+          "text": "3 دنانير إذا البطاقة في حالة جيدة، 25 دينار إذا متضررة."
+        }
+      ],
+      "src": "https://services.interieur.gov.tn/wap/ar/docs/demarches/01.html",
+      "srcLabel": "إدارتي - تجديد بطاقة التعريف",
+      "verified": null
+    },
+    {
+      "id": 2,
+      "icon": "✈️",
+      "lang": "ar",
+      "title": "كيفاش تعمل Passeport وإنت طالب؟",
+      "heading": "كيفاش تعمل Passeport وإنت طالب؟ ✈️",
+      "subtitle": "تحضير ملف جواز السفر للسفر أو التربص.",
+      "intro": "تحب تسافر، تعمل Stage، ولا تخطط تقضي عطلة خارج تونس؟",
+      "steps": [
+        "استمارة مطلب جواز سفر معمرة وممضاة.",
+        "نسخة من بطاقة التعريف الوطنية مع تقديم الأصل.",
+        "4 تصاور شمسية بخلفية بيضاء.",
+        "شهادة ترسيم جامعي أو شهادة حضور.",
+        "وصل خلاص معلوم الطابع الجبائي."
+      ],
+      "infos": [
+        {
+          "label": "وين تمشي؟",
+          "text": "مركز الأمن أو الحرس الوطني المختص ترابيا."
+        },
+        {
+          "label": "قداش تكلف؟",
+          "text": "20 دينار (معلوم الطابع الجبائي للطلبة)."
+        }
+      ],
+      "src": "https://services.interieur.gov.tn/wap/fr/docs/demarches/02.html",
+      "srcLabel": "وزارة الداخلية - إجراءات جواز السفر",
+      "verified": null
+    },
+    {
+      "id": 3,
+      "icon": "💳",
+      "lang": "ar",
+      "title": "Carte Technologique Internationale (CTI)",
+      "heading": "Carte Technologique Internationale 💳",
+      "subtitle": "كيفاش تعملها كطالب؟ (1000 DT/سنة)",
+      "intro": "تحب تخلّص abonnement متاع logiciels ولا خدمات أجنبية عبر الإنترنت؟",
+      "steps": [
+        "نسخة مطابقة للأصل من شهادة الباكالوريا.",
+        "نسخة من بطاقة التعريف الوطنية.",
+        "حساب بريدي جاري CCP فعّال.",
+        "مطلب الحصول على البطاقة تعمّرو في مكتب البريد."
+      ],
+      "infos": [
+        {
+          "label": "وين تمشي؟",
+          "text": "في مكتب بريد يوفر خدمة CTI."
+        },
+        {
+          "label": "الحد الأقصى",
+          "text": "1000 DT / سنة."
+        }
+      ],
+      "src": "https://idaraty.tn/procedures/obtenir-la-carte-technologique-internationale-la-poste-personne-physique",
+      "srcLabel": "إدارتي - الحصول على CTI عبر البريد التونسي",
+      "verified": null
+    },
+    {
+      "id": 4,
+      "icon": "🎓",
+      "lang": "ar",
+      "title": "أول عام Fac؟ أوراق المنحة الجامعية",
+      "heading": "أول عام Fac؟ أوراق المنحة الجامعية 🎓",
+      "subtitle": "تقديم مطلب للحصول على المنحة الجامعية.",
+      "intro": "تنجم تقدّم مطلب للحصول على المنحة الجامعية حسب شروط الاستحقاق.",
+      "steps": [
+        "نسخة من مطلب الترشح الإلكتروني.",
+        "نسخة من بطاقة التعريف الوطنية.",
+        "نسخة مطابقة للأصل من شهادة الترسيم النهائي.",
+        "مضمون ولادة.",
+        "التصاريح السنوية بالدخل للأب والأم.",
+        "شهادة عدم الانخراط بالصناديق الاجتماعية.",
+        "التزام الولي ممضى."
+      ],
+      "infos": [
+        {
+          "label": "وين تمشي؟",
+          "text": "ديوان الخدمات الجامعية للشمال (OOUN)."
+        }
+      ],
+      "src": "https://www.ooun.rnu.tn/web/ar/bourse.html",
+      "srcLabel": "قائمة وثائق المنحة للطلبة الجدد",
+      "verified": null
+    },
+    {
+      "id": 5,
+      "icon": "🏠",
+      "lang": "fr",
+      "title": "Foyer universitaire (OOUS)",
+      "heading": "Foyer universitaire (OOUS)",
+      "subtitle": "Inscription au foyer universitaire.",
+      "intro": "Prépare ton dossier de foyer étape par étape.",
+      "steps": [
+        "Créer un compte sur oous.tn",
+        "Attestation de résidence",
+        "Choisir ses vœux de foyer"
+      ],
+      "infos": [],
+      "unit": "étapes",
+      "src": "https://www.ooun.rnu.tn/web/ar/hebergement.html",
+      "srcLabel": "Source officielle",
+      "verified": "2026-11-10"
+    },
+    {
+      "id": 6,
+      "icon": "📒",
+      "lang": "fr",
+      "title": "Carnet blanc",
+      "heading": "Carnet blanc",
+      "subtitle": "Aide sociale pour les étudiants éligibles.",
+      "intro": "Vérifie ton éligibilité et prépare ta demande.",
+      "steps": [
+        "Vérifier son éligibilité",
+        "Préparer les pièces justificatives",
+        "Déposer la demande"
+      ],
+      "infos": [],
+      "unit": "étapes",
+      "src": "https://www.idaraty.tn/fr/procedures/obtention-du-carnet-de-soins-etudiant-cnam",
+      "srcLabel": "Source officielle",
+      "verified": "2026-11-10"
+    }
+  ],
+  "news": [
+    {
+      "id": 1,
+      "cat": "etranger",
+      "title": "Bourse d'excellence pour un Master en Europe (exemple)",
+      "org": "Programme de bourses internationales",
+      "deadline": "2026-12-15",
+      "summary": "Frais couverts et allocation mensuelle pour un Master à l'étranger.",
+      "docs": [
+        "Relevés de notes",
+        "Lettre de motivation",
+        "Certificat de langue"
+      ],
+      "levels": [
+        "bac",
+        "prepa",
+        "licence"
+      ],
+      "src": "https://lien-officiel-a-ajouter",
+      "verified": "2026-11-10"
+    },
+    {
+      "id": 2,
+      "cat": "etranger",
+      "title": "Échange universitaire d'un semestre (exemple)",
+      "org": "Relations internationales de ton université",
+      "deadline": "2027-02-28",
+      "summary": "Un semestre dans une université partenaire, avec équivalence des crédits.",
+      "docs": [
+        "Relevés de notes",
+        "Projet d'études"
+      ],
+      "levels": [
+        "prepa",
+        "licence"
+      ],
+      "src": "https://lien-officiel-a-ajouter",
+      "verified": "2026-11-10"
+    },
+    {
+      "id": 3,
+      "cat": "ingenieur",
+      "title": "Concours sur dossier : licence vers cycle ingénieur (exemple)",
+      "org": "École d'ingénieurs",
+      "deadline": "2026-12-20",
+      "summary": "Admission en cycle ingénieur pour les titulaires d'une licence.",
+      "docs": [
+        "Relevés de notes",
+        "CV",
+        "Copie CIN"
+      ],
+      "levels": [
+        "licence"
+      ],
+      "src": "https://lien-officiel-a-ajouter",
+      "verified": "2026-11-10"
+    },
+    {
+      "id": 4,
+      "cat": "ingenieur",
+      "title": "Passerelle licence vers ingénieur en informatique (exemple)",
+      "org": "École d'ingénieurs",
+      "deadline": "2027-01-31",
+      "summary": "Année de mise à niveau suivie d'une intégration en cycle ingénieur.",
+      "docs": [
+        "Diplôme de licence",
+        "Lettre de motivation"
+      ],
+      "levels": [
+        "licence"
+      ],
+      "src": "https://lien-officiel-a-ajouter",
+      "verified": "2026-11-10"
+    },
+    {
+      "id": 5,
+      "cat": "securite",
+      "title": "Concours d'agents de la Garde nationale (exemple)",
+      "org": "Ministère de l'Intérieur",
+      "deadline": "2027-01-10",
+      "summary": "Recrutement par concours public, avec épreuves physiques et écrites.",
+      "docs": [
+        "Copie CIN",
+        "Extrait de naissance",
+        "Certificat médical"
+      ],
+      "levels": [
+        "bac",
+        "licence"
+      ],
+      "src": "https://lien-officiel-a-ajouter",
+      "verified": "2026-11-10"
+    },
+    {
+      "id": 6,
+      "cat": "securite",
+      "title": "Concours de la police, Chorta (exemple)",
+      "org": "Ministère de l'Intérieur",
+      "deadline": "2026-12-28",
+      "summary": "Inscription en ligne, puis épreuves de sélection.",
+      "docs": [
+        "Copie CIN",
+        "Diplôme",
+        "Photos d'identité"
+      ],
+      "levels": [
+        "bac",
+        "licence"
+      ],
+      "src": "https://lien-officiel-a-ajouter",
+      "verified": "2026-11-10"
+    },
+    {
+      "id": 7,
+      "cat": "securite",
+      "title": "Concours de la Douane (exemple)",
+      "org": "Direction générale des douanes",
+      "deadline": "2026-10-30",
+      "summary": "Concours déjà clôturé, gardé pour montrer l'état « Clôturé ».",
+      "docs": [
+        "Copie CIN",
+        "Diplôme"
+      ],
+      "levels": [
+        "bac",
+        "licence"
+      ],
+      "src": "https://lien-officiel-a-ajouter",
+      "verified": "2026-11-10"
+    }
+  ],
+  "tips": [
+    {
+      "id": 1,
+      "cat": "Budget",
+      "emoji": "💸",
+      "lang": "ar",
+      "title": "كيفاش ما تصرفش مصروف شهر كامل في جمعة وحدة؟",
+      "body": [
+        "نهار الاثنين تحس روحك مليونير، ونهار الجمعة تولّي تحسب في الدنانير باش تشري قهوة؟ Welcome to student life! 😂",
+        "أول ما يوصلك المصروف، تبدأ الأحلام: قهوة مع أصحابك، شوية shopping، commande، sortie في الويكاند... وتقول في بالك: \"مازال الشهر طويل، عندي برشا فلوس!\"",
+        "أما المفاجأة؟ بعد 5 أيام، تفتح portefeuille تلقى فيه 3 دنانير وbon courage حتى لآخر الشهر. 💀",
+        "## 1. قبل ما تصرف، اعرف قداش عندك",
+        "أول خطوة هي تعرف الميزانية الحقيقية متاعك. قداش لازمك transport؟ قداش للماكلة؟ خاطر الـ300 دينار موش الكل فلوس تنجم تصرفهم على كيفك!",
+        "## 2. قاعدة الـ50/30/20... بنسخة étudiant",
+        "تنجم تقسّم مصروفك: 50% للحاجات الأساسية، 30% للمصاريف الشخصية، و20% للطوارئ.",
+        "## 3. احذر من مصاريف \"كان دينار ولا زوز\"",
+        "أخطر حاجة في الميزانية هي المصاريف الصغيرة! قهوة بـ3 دنانير، snack بـ4 دنانير... كي تجمعهم تلقى روحك صرفت برشا."
+      ]
+    },
+    {
+      "id": 2,
+      "cat": "Survie",
+      "emoji": "😭",
+      "lang": "ar",
+      "title": "كيفاش عديت جمعة كاملة بـ10 دنانير؟",
+      "body": [
+        "10 دنانير، 7 أيام، وطالب جامعي... هل هي مهمة مستحيلة ولا نجموا ننجحو فيها؟",
+        "تخيّل تفيق نهار الاثنين، تفتح portefeuille وتلقى كان ورقة 10 دنانير. الشهر مازال ما كملش، والمصروف الجاي بعيد. Panic mode activated. 💀",
+        "## الاثنين: أول خطوة، نعمل Plan",
+        "قبل ما نشري أي حاجة، لازم نعرف شنوّة موجود عندي في الدار. خبز؟ موجود. مقرونة؟ موجودة. أول قاعدة: ما تشريش حاجة عندك منها أصلاً.",
+        "## الثلاثاء: Goodbye livraison!",
+        "أكبر عدو للميزانية هو الأكل الجاهز. بدل ما تشري sandwich كل نهار، حضّر حاجة بسيطة من الدار.",
+        "## الأربعاء: اكتشفت قيمة الدينار!",
+        "كي تكون ميزانيتك محدودة، تولّي تفكّر مرتين قبل كل achat. هل نحتاج الحاجة هاذي؟ هل نجم نستنى؟"
+      ]
+    },
+    {
+      "id": 3,
+      "cat": "Bons Plans",
+      "emoji": "🎟️",
+      "lang": "ar",
+      "title": "Carte étudiant: juste un outil باش تسطّر بيها ولا عندها قيمة أكبر؟",
+      "body": [
+        "تخرجها وقت inscription، تستعملها في الجامعة، وبعد تحطّها في portefeuille وتنسى وجودها... أما تعرف اللي Carte étudiant تنجم تكون أكثر من مجرد بطاقة؟ 👀",
+        "## 1. Réductions؟ إي، اسأل قبل ما تخلّص!",
+        "بعض المؤسسات والمحلات تقدّم تخفيضات للطلبة. تنجم تسأل في المكتبات، قاعات الرياضة، ودور السينما.",
+        "## 2. Transport: ما تخلّصش أكثر من اللازم!",
+        "حسب نظام النقل، بطاقة الطالب تنجم تعاونك في الحصول على اشتراك. تثبت من الشروط قبل ما تشري اشتراك عادي.",
+        "## 3. ثقافة وترفيه بأسعار الطلبة",
+        "طالب وما عندكش Budget كبير؟ فتّش على Tarifs étudiants أو Journées portes ouvertes في الفضاءات الثقافية."
+      ]
+    },
+    {
+      "id": 4,
+      "cat": "Prépa",
+      "emoji": "🍅",
+      "lang": "fr",
+      "title": "Méthode Pomodoro",
+      "body": [
+        "25 minutes de travail, 5 minutes de pause. Après 4 cycles, fais une pause longue."
+      ]
+    },
+    {
+      "id": 5,
+      "cat": "Prépa",
+      "emoji": "🧘",
+      "lang": "fr",
+      "title": "Gestion du stress avant le concours",
+      "body": [
+        "Pratique la cohérence cardiaque : inspire 5 secondes, expire 5 secondes, pendant 5 minutes."
+      ]
+    },
+    {
+      "id": 6,
+      "cat": "Bac",
+      "emoji": "🧭",
+      "lang": "fr",
+      "title": "Classer ses vœux d'orientation",
+      "body": [
+        "Classe tes choix du plus souhaité au plus sûr, et vérifie les scores des années précédentes."
+      ]
+    },
+    {
+      "id": 7,
+      "cat": "Bac",
+      "emoji": "🎯",
+      "lang": "fr",
+      "title": "Ne pas décider sous la pression",
+      "body": [
+        "Parle à un conseiller d'orientation avant de valider tes vœux, pas seulement à ton entourage."
+      ]
+    },
+    {
+      "id": 8,
+      "cat": "Licence",
+      "emoji": "📁",
+      "lang": "fr",
+      "title": "Préparer un dossier de concours",
+      "body": [
+        "Rassemble relevés, CV et lettre de motivation avant l'ouverture des inscriptions."
+      ]
+    },
+    {
+      "id": 9,
+      "cat": "Bien-être",
+      "emoji": "😴",
+      "lang": "fr",
+      "title": "Dormir avant d'étudier plus",
+      "body": [
+        "Un sommeil régulier améliore davantage la mémoire qu'une heure de révision en plus."
+      ]
+    }
+  ],
+  "mbtiTypes": [
+    {
+      "id": "INTJ",
+      "name": "Le stratège",
+      "jobs": "ingénieur logiciel, chercheur, architecte de systèmes"
+    },
+    {
+      "id": "INTP",
+      "name": "Le penseur",
+      "jobs": "data scientist, chercheur, développeur"
+    },
+    {
+      "id": "ENTJ",
+      "name": "Le chef",
+      "jobs": "manager, avocat d'affaires, entrepreneur"
+    },
+    {
+      "id": "ENTP",
+      "name": "L'innovateur",
+      "jobs": "entrepreneur, consultant, ingénieur produit"
+    },
+    {
+      "id": "INFJ",
+      "name": "Le conseiller",
+      "jobs": "psychologue, enseignant, travailleur social"
+    },
+    {
+      "id": "INFP",
+      "name": "L'idéaliste",
+      "jobs": "écrivain, designer, psychologue"
+    },
+    {
+      "id": "ENFJ",
+      "name": "Le mentor",
+      "jobs": "enseignant, ressources humaines, coach"
+    },
+    {
+      "id": "ENFP",
+      "name": "L'inspirant",
+      "jobs": "communication, marketing, journalisme"
+    },
+    {
+      "id": "ISTJ",
+      "name": "Le logisticien",
+      "jobs": "comptable, ingénieur civil, juriste"
+    },
+    {
+      "id": "ISFJ",
+      "name": "Le protecteur",
+      "jobs": "infirmier, pharmacien, enseignant"
+    },
+    {
+      "id": "ESTJ",
+      "name": "Le directeur",
+      "jobs": "gestionnaire, administrateur, officier"
+    },
+    {
+      "id": "ESFJ",
+      "name": "Le soutien",
+      "jobs": "médecin, infirmier, ressources humaines"
+    },
+    {
+      "id": "ISTP",
+      "name": "L'artisan",
+      "jobs": "ingénieur mécanique, technicien, pilote"
+    },
+    {
+      "id": "ISFP",
+      "name": "L'artiste",
+      "jobs": "designer, architecte d'intérieur, vétérinaire"
+    },
+    {
+      "id": "ESTP",
+      "name": "Le dynamique",
+      "jobs": "commercial, entrepreneur, forces de l'ordre"
+    },
+    {
+      "id": "ESFP",
+      "name": "L'animateur",
+      "jobs": "événementiel, animation, tourisme"
+    }
+  ],
+  "quizzes": [
+    {
+      "id": "mbti",
+      "title": "Test de personnalité",
+      "questions": [
+        [
+          "En soirée…",
+          "je discute avec beaucoup de monde|E",
+          "je reste avec quelques proches|I"
+        ],
+        [
+          "Pour recharger mes batteries…",
+          "je sors voir du monde|E",
+          "je reste seul(e)|I"
+        ],
+        [
+          "Je préfère…",
+          "les faits concrets|S",
+          "les idées et les possibilités|N"
+        ],
+        [
+          "Je préfère des consignes…",
+          "claires et précises|S",
+          "ouvertes à l'interprétation|N"
+        ],
+        [
+          "Je décide surtout…",
+          "avec logique et objectivité|T",
+          "selon mes valeurs et l'effet sur les autres|F"
+        ],
+        [
+          "En cas de conflit…",
+          "je cherche ce qui est juste|T",
+          "je cherche l'harmonie|F"
+        ],
+        [
+          "Mon organisation…",
+          "un planning précis|J",
+          "je m'adapte au fur et à mesure|P"
+        ],
+        [
+          "Face à une date limite…",
+          "je finis en avance|J",
+          "je travaille mieux au dernier moment|P"
+        ]
+      ]
+    },
+    {
+      "id": "bac",
+      "title": "Quelles filières te correspondent ? (20 questions)",
+      "domains": {
+        "inf": "Informatique et numérique",
+        "ing": "Ingénierie (civil, mécanique, électrique)",
+        "san": "Médecine et santé",
+        "sci": "Sciences fondamentales",
+        "ges": "Gestion et économie",
+        "dro": "Droit et sciences politiques",
+        "let": "Lettres, langues et communication",
+        "art": "Architecture, arts et design",
+        "ens": "Enseignement et éducation"
+      },
+      "questions": [
+        [
+          "Un week-end libre, tu préfères…",
+          "construire ou programmer un projet|inf+ing",
+          "aider quelqu'un|san+ens",
+          "dessiner ou écrire|art+let"
+        ],
+        [
+          "Ta matière préférée est…",
+          "maths et physique|sci+ing",
+          "SVT|san+sci",
+          "économie ou histoire|ges+dro"
+        ],
+        [
+          "Dans un groupe, tu es celui qui…",
+          "organise et gère|ges",
+          "explique aux autres|ens",
+          "trouve la solution technique|ing+inf"
+        ],
+        [
+          "Tu te vois travailler…",
+          "en laboratoire|sci",
+          "à l'hôpital|san",
+          "sur un chantier ou en bureau d'études|ing"
+        ],
+        [
+          "Ce qui te motive…",
+          "comprendre comment ça marche|sci+inf",
+          "défendre des idées justes|dro",
+          "créer quelque chose de beau|art"
+        ],
+        [
+          "Face à un problème, tu…",
+          "fais un schéma ou un algorithme|inf+ing",
+          "cherches les règles|dro+ges",
+          "écoutes les personnes concernées|san+ens"
+        ],
+        [
+          "Parmi ces métiers, le plus tentant…",
+          "ingénieur|ing",
+          "enseignant|ens",
+          "chercheur|sci"
+        ],
+        [
+          "Les chiffres, pour toi…",
+          "un plaisir|inf+ges+sci",
+          "un outil|ing",
+          "moins que les mots|let+dro"
+        ],
+        [
+          "Tu es plus à l'aise pour…",
+          "parler en public|dro+ens",
+          "travailler seul(e) sur un projet|inf+sci",
+          "travailler avec tes mains|ing+art"
+        ],
+        [
+          "Un reportage t'accroche s'il parle de…",
+          "nouvelles technologies|inf+ing",
+          "santé et corps humain|san",
+          "économie et entreprises|ges"
+        ],
+        [
+          "Les langues et la culture, c'est…",
+          "une passion|let+art",
+          "un outil de travail|ges+dro",
+          "pas ma priorité|sci+ing"
+        ],
+        [
+          "En classe, tu préfères…",
+          "les expériences et les TP|sci+san",
+          "les débats et exposés|dro+let",
+          "les exercices de logique|inf+ing"
+        ],
+        [
+          "Ton rêve…",
+          "créer ma propre entreprise|ges",
+          "inventer quelque chose|ing+sci",
+          "changer la société|dro+ens"
+        ],
+        [
+          "Tu te sens prêt(e) à…",
+          "prendre des décisions vitales|san",
+          "gérer des budgets|ges",
+          "réparer des pannes complexes|ing+inf"
+        ],
+        [
+          "Tu es attiré(e) par…",
+          "les bâtiments et les villes|ing+art",
+          "l'ordinateur et l'IA|inf",
+          "les gens et leur comportement|ens+san"
+        ],
+        [
+          "Ton style de travail…",
+          "une routine claire|ges+dro",
+          "des défis nouveaux|inf+sci",
+          "une création libre|art+let"
+        ],
+        [
+          "Pour ton avenir, tu vises…",
+          "la stabilité dans la fonction publique|dro+ens",
+          "un bon salaire dans la tech ou la finance|inf+ges",
+          "l'utilité sociale|san+ens"
+        ],
+        [
+          "Ta journée idéale…",
+          "sur le terrain|ing+san",
+          "au bureau|ges+inf",
+          "en classe ou en atelier|ens+art"
+        ],
+        [
+          "Tu aimes comprendre…",
+          "le vivant|san+sci",
+          "les lois|dro",
+          "les marchés|ges"
+        ],
+        [
+          "Pour toi, réussir c'est…",
+          "être un expert technique reconnu|ing+inf+sci",
+          "aider les autres|san+ens",
+          "diriger et convaincre|ges+dro+let"
+        ]
+      ]
+    },
+    {
+      "id": "prepa",
+      "title": "Quel type d'ingénieur pour toi ? (10 questions)",
+      "domains": {
+        "inf": "Génie informatique et data",
+        "civ": "Génie civil",
+        "ele": "Génie électrique et télécoms",
+        "mec": "Génie mécanique",
+        "ind": "Génie industriel",
+        "bio": "Génie chimique et biologique"
+      },
+      "questions": [
+        [
+          "Ton projet préféré…",
+          "une application ou une IA|inf",
+          "un pont ou un barrage|civ",
+          "un moteur ou un robot|mec"
+        ],
+        [
+          "Tu préfères…",
+          "un circuit ou un réseau télécom|ele",
+          "organiser une usine|ind",
+          "un procédé chimique ou un médicament|bio"
+        ],
+        [
+          "En TP, tu préfères…",
+          "programmer|inf",
+          "l'électronique|ele",
+          "les matériaux et la mécanique|mec"
+        ],
+        [
+          "Tu te vois plutôt…",
+          "sur un chantier|civ",
+          "dans une chaîne de production|ind",
+          "en laboratoire|bio"
+        ],
+        [
+          "Les maths qui te plaisent…",
+          "algorithmique et probabilités|inf+ind",
+          "signaux et ondes|ele",
+          "mécanique des structures|civ+mec"
+        ],
+        [
+          "Après le diplôme…",
+          "une startup tech|inf+ele",
+          "un grand groupe industriel|ind+mec",
+          "un bureau d'études|civ"
+        ],
+        [
+          "Tu es attiré(e) par…",
+          "les données et l'IA|inf+ind",
+          "les énergies renouvelables|ele+mec",
+          "l'environnement et l'eau|bio+civ"
+        ],
+        [
+          "Tu préfères optimiser…",
+          "un processus|ind",
+          "un code|inf",
+          "un matériau ou un produit|bio+mec"
+        ],
+        [
+          "Ton cadre de travail idéal…",
+          "devant l'ordinateur|inf+ele",
+          "sur le terrain|civ+mec",
+          "en atelier ou en labo|bio+ind"
+        ],
+        [
+          "Ta priorité de carrière…",
+          "évoluer vers le management|ind",
+          "une expertise technique pointue|inf+ele",
+          "construire des infrastructures|civ"
+        ]
+      ]
+    }
+  ]
+}
