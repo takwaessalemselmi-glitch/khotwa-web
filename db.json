@@ -4,9 +4,26 @@
       "fg": null,
       "mbti": {
         "type": "ESTJ",
-        "date": "2026-11-14"
+        "date": "2026-11-21"
       },
-      "test": null,
+      "test": {
+        "kind": "prepa",
+        "top": [
+          {
+            "n": "هندسة كهربائية واتصالات",
+            "s": 60
+          },
+          {
+            "n": "هندسة إعلامية وData",
+            "s": 50
+          },
+          {
+            "n": "هندسة ميكانيكية",
+            "s": 20
+          }
+        ],
+        "date": "2026-11-18"
+      },
       "read": [],
       "nom": "selmi",
       "prenom": "Takwa Essalem",
@@ -18,14 +35,83 @@
       "code": "KH-JM1T-S2JU",
       "created": "2026-11-14",
       "id": 1
+    },
+    {
+      "fg": null,
+      "mbti": null,
+      "test": null,
+      "read": [],
+      "nom": "selmi",
+      "prenom": "Takwa Essalem",
+      "age": 14,
+      "level": "prepa",
+      "pseudo": "takii",
+      "pw": "idkidk",
+      "login": "takii",
+      "code": "KH-51OX-EKIJ",
+      "created": "2026-11-14",
+      "id": 2
+    },
+    {
+      "fg": null,
+      "mbti": {
+        "type": "ESTJ",
+        "date": "2026-11-21"
+      },
+      "test": {
+        "kind": "prepa",
+        "top": [
+          {
+            "n": "هندسة كهربائية واتصالات",
+            "s": 40
+          },
+          {
+            "n": "هندسة صناعية",
+            "s": 30
+          },
+          {
+            "n": "هندسة ميكانيكية",
+            "s": 30
+          }
+        ],
+        "date": "2026-11-21"
+      },
+      "read": [
+        2
+      ],
+      "nom": "selmi",
+      "prenom": "takwa",
+      "age": 15,
+      "level": "prepa",
+      "pseudo": "eeee",
+      "pw": "123456",
+      "login": "eeee",
+      "code": "KH-DL6M-IK2E",
+      "created": "2026-11-21",
+      "id": 3
     }
   ],
-  "progress": [],
+  "progress": [
+    {
+      "userId": 1,
+      "checklistId": 1,
+      "done": [],
+      "id": 1
+    },
+    {
+      "userId": 3,
+      "checklistId": 2,
+      "done": [
+        3
+      ],
+      "id": 2
+    }
+  ],
   "favorites": [],
   "fgFormulas": [
     {
       "id": "mathematiques",
-      "nom": "Mathématiques",
+      "nom": "رياضيات",
       "w": {
         "MG": 4,
         "M": 2,
@@ -33,11 +119,11 @@
         "F": 1,
         "Ang": 0.5
       },
-      "_note": "coefficients d'exemple, à vérifier dans le Guide d'Orientation"
+      "_note": "ضوارب تقريبية، ثبت في دليل التوجيه"
     },
     {
       "id": "sciences-experimentales",
-      "nom": "Sciences expérimentales",
+      "nom": "علوم تجريبية",
       "w": {
         "MG": 4,
         "M": 1,
@@ -49,7 +135,7 @@
     },
     {
       "id": "technique",
-      "nom": "Sciences techniques",
+      "nom": "علوم تقنية",
       "w": {
         "MG": 4,
         "M": 1.5,
@@ -61,7 +147,7 @@
     },
     {
       "id": "economie-gestion",
-      "nom": "Économie et gestion",
+      "nom": "اقتصاد وتصرف",
       "w": {
         "MG": 4,
         "Eco": 1.5,
@@ -73,7 +159,7 @@
     },
     {
       "id": "informatique",
-      "nom": "Sciences de l'informatique",
+      "nom": "علوم إعلامية",
       "w": {
         "MG": 4,
         "M": 1.5,
@@ -85,7 +171,7 @@
     },
     {
       "id": "lettres",
-      "nom": "Lettres",
+      "nom": "آداب",
       "w": {
         "MG": 4,
         "Ar": 1.5,
@@ -214,39 +300,39 @@
     {
       "id": 5,
       "icon": "🏠",
-      "lang": "fr",
-      "title": "Foyer universitaire (OOUS)",
-      "heading": "Foyer universitaire (OOUS)",
-      "subtitle": "Inscription au foyer universitaire.",
-      "intro": "Prépare ton dossier de foyer étape par étape.",
+      "lang": "ar",
+      "title": "مبيت جامعي (OOUS)",
+      "heading": "مبيت جامعي (OOUS)",
+      "subtitle": "ترسيم في المبيت الجامعي.",
+      "intro": "حضر دوسي المبيت خطوة بخطوة.",
       "steps": [
-        "Créer un compte sur oous.tn",
-        "Attestation de résidence",
-        "Choisir ses vœux de foyer"
+        "حل كونت على سيت oous.tn",
+        "شهادة إقامة",
+        "اختار المبيت اللي يساعدك"
       ],
       "infos": [],
-      "unit": "étapes",
+      "unit": "مراحل",
       "src": "https://lien-officiel-a-ajouter",
-      "srcLabel": "Source officielle",
+      "srcLabel": "موقع رسمي",
       "verified": "2026-11-10"
     },
     {
       "id": 6,
       "icon": "📒",
-      "lang": "fr",
-      "title": "Carnet blanc",
-      "heading": "Carnet blanc",
-      "subtitle": "Aide sociale pour les étudiants éligibles.",
-      "intro": "Vérifie ton éligibilité et prépare ta demande.",
+      "lang": "ar",
+      "title": "الكرني الأبيض (العلاج)",
+      "heading": "الكرني الأبيض (علاج)",
+      "subtitle": "مساعدة اجتماعية للطلبة.",
+      "intro": "ثبت روحك كان عندك الحق وحضر الدوسي.",
       "steps": [
-        "Vérifier son éligibilité",
-        "Préparer les pièces justificatives",
-        "Déposer la demande"
+        "تأكد من الشروط",
+        "حضر الأوراق اللازمة",
+        "صب الدوسي"
       ],
       "infos": [],
-      "unit": "étapes",
+      "unit": "مراحل",
       "src": "https://lien-officiel-a-ajouter",
-      "srcLabel": "Source officielle",
+      "srcLabel": "موقع رسمي",
       "verified": "2026-11-10"
     }
   ],
@@ -254,14 +340,14 @@
     {
       "id": 1,
       "cat": "etranger",
-      "title": "Bourse d'excellence pour un Master en Europe (exemple)",
-      "org": "Programme de bourses internationales",
+      "title": "منحة امتياز لماستير في أوروبا (مثال)",
+      "org": "برنامج منح دولية",
       "deadline": "2026-12-15",
-      "summary": "Frais couverts et allocation mensuelle pour un Master à l'étranger.",
+      "summary": "مصاريف خالصة ومنحة شهرية لماستير في الخارج.",
       "docs": [
-        "Relevés de notes",
-        "Lettre de motivation",
-        "Certificat de langue"
+        "بطاقات الأعداد",
+        "جواب تحفيزي (Lettre de motivation)",
+        "شهادة لغة"
       ],
       "levels": [
         "bac",
@@ -274,13 +360,13 @@
     {
       "id": 2,
       "cat": "etranger",
-      "title": "Échange universitaire d'un semestre (exemple)",
-      "org": "Relations internationales de ton université",
+      "title": "تبادل جامعي لسمستر (مثال)",
+      "org": "العلاقات الدولية في جامعتك",
       "deadline": "2027-02-28",
-      "summary": "Un semestre dans une université partenaire, avec équivalence des crédits.",
+      "summary": "سمستر في جامعة شريكة، مع معادلة الأرصدة.",
       "docs": [
-        "Relevés de notes",
-        "Projet d'études"
+        "بطاقات الأعداد",
+        "مشروع دراسة"
       ],
       "levels": [
         "prepa",
@@ -292,14 +378,14 @@
     {
       "id": 3,
       "cat": "ingenieur",
-      "title": "Concours sur dossier : licence vers cycle ingénieur (exemple)",
-      "org": "École d'ingénieurs",
+      "title": "كونكور بالدوسي: إجازة لمرحلة هندسة (مثال)",
+      "org": "مدرسة مهندسين",
       "deadline": "2026-12-20",
-      "summary": "Admission en cycle ingénieur pour les titulaires d'une licence.",
+      "summary": "ترسيم في مرحلة المهندسين لجماعة الإجازة.",
       "docs": [
-        "Relevés de notes",
+        "بطاقات الأعداد",
         "CV",
-        "Copie CIN"
+        "نسخة من بطاقة التعريف"
       ],
       "levels": [
         "licence"
@@ -310,13 +396,13 @@
     {
       "id": 4,
       "cat": "ingenieur",
-      "title": "Passerelle licence vers ingénieur en informatique (exemple)",
-      "org": "École d'ingénieurs",
+      "title": "باسرال من إجازة لهندسة إعلامية (مثال)",
+      "org": "مدرسة مهندسين",
       "deadline": "2027-01-31",
-      "summary": "Année de mise à niveau suivie d'une intégration en cycle ingénieur.",
+      "summary": "عام تأهيل وبعدها تدخل لمرحلة الهندسة.",
       "docs": [
-        "Diplôme de licence",
-        "Lettre de motivation"
+        "شهادة الإجازة",
+        "جواب تحفيزي"
       ],
       "levels": [
         "licence"
@@ -327,14 +413,14 @@
     {
       "id": 5,
       "cat": "securite",
-      "title": "Concours d'agents de la Garde nationale (exemple)",
-      "org": "Ministère de l'Intérieur",
+      "title": "مناظرة عرفاء حرس وطني (مثال)",
+      "org": "وزارة الداخلية",
       "deadline": "2027-01-10",
-      "summary": "Recrutement par concours public, avec épreuves physiques et écrites.",
+      "summary": "انتداب عن طريق مناظرة، فيها اختبارات بدنية وكتابية.",
       "docs": [
-        "Copie CIN",
-        "Extrait de naissance",
-        "Certificat médical"
+        "نسخة من بطاقة التعريف",
+        "مضمون ولادة",
+        "شهادة طبية"
       ],
       "levels": [
         "bac",
@@ -346,14 +432,14 @@
     {
       "id": 6,
       "cat": "securite",
-      "title": "Concours de la police, Chorta (exemple)",
-      "org": "Ministère de l'Intérieur",
+      "title": "مناظرة مفتشي شرطة (مثال)",
+      "org": "وزارة الداخلية",
       "deadline": "2026-12-28",
-      "summary": "Inscription en ligne, puis épreuves de sélection.",
+      "summary": "ترسيم في السيت، وبعدها تعدي الاختبارات.",
       "docs": [
-        "Copie CIN",
-        "Diplôme",
-        "Photos d'identité"
+        "نسخة من بطاقة التعريف",
+        "الشهادة",
+        "تصاور شمسية"
       ],
       "levels": [
         "bac",
@@ -365,13 +451,13 @@
     {
       "id": 7,
       "cat": "securite",
-      "title": "Concours de la Douane (exemple)",
-      "org": "Direction générale des douanes",
+      "title": "مناظرة الديوانة (مثال)",
+      "org": "الإدارة العامة للديوانة",
       "deadline": "2026-10-30",
-      "summary": "Concours déjà clôturé, gardé pour montrer l'état « Clôturé ».",
+      "summary": "الكونكور تسكّر، خليناه كمثال لحالة 'تسكّر'.",
       "docs": [
-        "Copie CIN",
-        "Diplôme"
+        "نسخة من بطاقة التعريف",
+        "الشهادة"
       ],
       "levels": [
         "bac",
@@ -437,402 +523,402 @@
       "id": 4,
       "cat": "Prépa",
       "emoji": "🍅",
-      "lang": "fr",
-      "title": "Méthode Pomodoro",
+      "lang": "ar",
+      "title": "طريقة البومودورو",
       "body": [
-        "25 minutes de travail, 5 minutes de pause. Après 4 cycles, fais une pause longue."
+        "25 دقيقة خدمة، و5 دقايق راحة. بعد 4 مرات، خوذ راحة طويلة."
       ]
     },
     {
       "id": 5,
       "cat": "Prépa",
       "emoji": "🧘",
-      "lang": "fr",
-      "title": "Gestion du stress avant le concours",
+      "lang": "ar",
+      "title": "كيفاش تنقص الستراس قبل الكونكور",
       "body": [
-        "Pratique la cohérence cardiaque : inspire 5 secondes, expire 5 secondes, pendant 5 minutes."
+        "تنفس بالسياسة: اجبد الهواء 5 ثواني، وخرجو 5 ثواني، لمدة 5 دقايق."
       ]
     },
     {
       "id": 6,
       "cat": "Bac",
       "emoji": "🧭",
-      "lang": "fr",
-      "title": "Classer ses vœux d'orientation",
+      "lang": "ar",
+      "title": "كيفاش ترتب اختيارات التوجيه",
       "body": [
-        "Classe tes choix du plus souhaité au plus sûr, et vérifie les scores des années précédentes."
+        "رتب اختياراتك من اللي تحبو أكثر للي مضمون أكثر، وثبت في سكورات العوام اللي فاتو."
       ]
     },
     {
       "id": 7,
       "cat": "Bac",
       "emoji": "🎯",
-      "lang": "fr",
-      "title": "Ne pas décider sous la pression",
+      "lang": "ar",
+      "title": "ما تاخوش قرار تحت الضغط",
       "body": [
-        "Parle à un conseiller d'orientation avant de valider tes vœux, pas seulement à ton entourage."
+        "احكي مع مستشار توجيه قبل ما تصادق على اختياراتك، موش كان مع العايلة."
       ]
     },
     {
       "id": 8,
       "cat": "Licence",
       "emoji": "📁",
-      "lang": "fr",
-      "title": "Préparer un dossier de concours",
+      "lang": "ar",
+      "title": "كيفاش تحضر دوسي كونكور",
       "body": [
-        "Rassemble relevés, CV et lettre de motivation avant l'ouverture des inscriptions."
+        "لم بطاقات الأعداد، الـ CV وجواب التحفيز قبل ما يتحل التسجيل."
       ]
     },
     {
       "id": 9,
       "cat": "Bien-être",
       "emoji": "😴",
-      "lang": "fr",
-      "title": "Dormir avant d'étudier plus",
+      "lang": "ar",
+      "title": "أرقد خير ملي تزيد تقرا",
       "body": [
-        "Un sommeil régulier améliore davantage la mémoire qu'une heure de révision en plus."
+        "النوم المريقل يحسّن الذاكرة أكثر من ساعة قراية زايدة."
       ]
     }
   ],
   "mbtiTypes": [
     {
       "id": "INTJ",
-      "name": "Le stratège",
-      "jobs": "ingénieur logiciel, chercheur, architecte de systèmes"
+      "name": "الاستراتيجي",
+      "jobs": "مهندس برمجيات، باحث، مهندس أنظمة"
     },
     {
       "id": "INTP",
-      "name": "Le penseur",
-      "jobs": "data scientist, chercheur, développeur"
+      "name": "المفكر",
+      "jobs": "عالم بيانات (Data scientist)، باحث، مطور برمجيات"
     },
     {
       "id": "ENTJ",
-      "name": "Le chef",
-      "jobs": "manager, avocat d'affaires, entrepreneur"
+      "name": "القائد",
+      "jobs": "مدير، محامي أعمال، باعث مشروع"
     },
     {
       "id": "ENTP",
-      "name": "L'innovateur",
-      "jobs": "entrepreneur, consultant, ingénieur produit"
+      "name": "المبتكر",
+      "jobs": "باعث مشروع، مستشار، مهندس منتوج"
     },
     {
       "id": "INFJ",
-      "name": "Le conseiller",
-      "jobs": "psychologue, enseignant, travailleur social"
+      "name": "المستشار",
+      "jobs": "أخصائي نفساني، أستاذ، مرشد اجتماعي"
     },
     {
       "id": "INFP",
-      "name": "L'idéaliste",
-      "jobs": "écrivain, designer, psychologue"
+      "name": "المثالي",
+      "jobs": "كاتب، مصمم، أخصائي نفساني"
     },
     {
       "id": "ENFJ",
-      "name": "Le mentor",
-      "jobs": "enseignant, ressources humaines, coach"
+      "name": "المرشد",
+      "jobs": "أستاذ، موارد بشرية (RH)، كوتش"
     },
     {
       "id": "ENFP",
-      "name": "L'inspirant",
-      "jobs": "communication, marketing, journalisme"
+      "name": "الملهم",
+      "jobs": "اتصال، تسويق (Marketing)، صحافة"
     },
     {
       "id": "ISTJ",
-      "name": "Le logisticien",
-      "jobs": "comptable, ingénieur civil, juriste"
+      "name": "المنظم",
+      "jobs": "محاسب، مهندس مدني، قانوني"
     },
     {
       "id": "ISFJ",
-      "name": "Le protecteur",
-      "jobs": "infirmier, pharmacien, enseignant"
+      "name": "الحامي",
+      "jobs": "ممرض، صيدلي، أستاذ"
     },
     {
       "id": "ESTJ",
-      "name": "Le directeur",
-      "jobs": "gestionnaire, administrateur, officier"
+      "name": "المدير",
+      "jobs": "متصرف، إداري، ضابط"
     },
     {
       "id": "ESFJ",
-      "name": "Le soutien",
-      "jobs": "médecin, infirmier, ressources humaines"
+      "name": "السند",
+      "jobs": "طبيب، ممرض، موارد بشرية (RH)"
     },
     {
       "id": "ISTP",
-      "name": "L'artisan",
-      "jobs": "ingénieur mécanique, technicien, pilote"
+      "name": "الصنايعي",
+      "jobs": "مهندس ميكانيك، تقني، طيار"
     },
     {
       "id": "ISFP",
-      "name": "L'artiste",
-      "jobs": "designer, architecte d'intérieur, vétérinaire"
+      "name": "الفنان",
+      "jobs": "مصمم، مهندس ديكور، طبيب بيطري"
     },
     {
       "id": "ESTP",
-      "name": "Le dynamique",
-      "jobs": "commercial, entrepreneur, forces de l'ordre"
+      "name": "الديناميكي",
+      "jobs": "تجاري (Commercial)، باعث مشروع، قوات الأمن"
     },
     {
       "id": "ESFP",
-      "name": "L'animateur",
-      "jobs": "événementiel, animation, tourisme"
+      "name": "المنشط",
+      "jobs": "تنظيم تظاهرات، تنشيط، سياحة"
     }
   ],
   "quizzes": [
     {
       "id": "mbti",
-      "title": "Test de personnalité",
+      "title": "تاست : MBTI اكتشف شخصيتك والخدم اللي تخرج عليك",
       "questions": [
         [
-          "En soirée…",
-          "je discute avec beaucoup de monde|E",
-          "je reste avec quelques proches|I"
+          "في سهرية...",
+          "نحكي مع برشا عباد|E",
+          "نبقى مع صحابي القراب|I"
         ],
         [
-          "Pour recharger mes batteries…",
-          "je sors voir du monde|E",
-          "je reste seul(e)|I"
+          "باش نرجع الفورمة...",
+          "نخرج نشوف عباد|E",
+          "نبقى وحدي نرتاح|I"
         ],
         [
-          "Je préfère…",
-          "les faits concrets|S",
-          "les idées et les possibilités|N"
+          "نفضل...",
+          "الحاجات الملموسة والواقعية|S",
+          "الأفكار والخيال|N"
         ],
         [
-          "Je préfère des consignes…",
-          "claires et précises|S",
-          "ouvertes à l'interprétation|N"
+          "نفضل التعليمات...",
+          "تكون واضحة ومفصلة|S",
+          "تكون مفتوحة للاجتهاد|N"
         ],
         [
-          "Je décide surtout…",
-          "avec logique et objectivité|T",
-          "selon mes valeurs et l'effet sur les autres|F"
+          "ناخو قراراتي...",
+          "بالمنطق والعقل|T",
+          "حسب قناعاتي وتأثيرها على العباد|F"
         ],
         [
-          "En cas de conflit…",
-          "je cherche ce qui est juste|T",
-          "je cherche l'harmonie|F"
+          "كي تصير مشكلة...",
+          "نلوج شكون عندو الحق|T",
+          "نلوج كيفاش نرجعو مريقلين|F"
         ],
         [
-          "Mon organisation…",
-          "un planning précis|J",
-          "je m'adapte au fur et à mesure|P"
+          "التنظيم متاعي...",
+          "برنامج واضح ومسطر|J",
+          "نتأقلم مع الوقت|P"
         ],
         [
-          "Face à une date limite…",
-          "je finis en avance|J",
-          "je travaille mieux au dernier moment|P"
+          "كي يبدا فما ديدلاين...",
+          "نكمل قبل الوقت|J",
+          "نخدم خير في آخر لحظة|P"
         ]
       ]
     },
     {
       "id": "bac",
-      "title": "Quelles filières te correspondent ? (20 questions)",
+      "title": "أناهي الشعب اللي تواتيك أكثر؟ (20 سؤال)",
       "domains": {
-        "inf": "Informatique et numérique",
-        "ing": "Ingénierie (civil, mécanique, électrique)",
-        "san": "Médecine et santé",
-        "sci": "Sciences fondamentales",
-        "ges": "Gestion et économie",
-        "dro": "Droit et sciences politiques",
-        "let": "Lettres, langues et communication",
-        "art": "Architecture, arts et design",
-        "ens": "Enseignement et éducation"
+        "inf": "إعلامية ورقمية",
+        "ing": "هندسة (مدنية، ميكانيك، كهرباء)",
+        "san": "طب وصحة",
+        "sci": "علوم صحيحة",
+        "ges": "تصرف واقتصاد",
+        "dro": "حقوق وعلوم سياسية",
+        "let": "آداب ولغات",
+        "art": "هندسة معمارية وفنون",
+        "ens": "تعليم وتربية"
       },
       "questions": [
         [
-          "Un week-end libre, tu préfères…",
-          "construire ou programmer un projet|inf+ing",
-          "aider quelqu'un|san+ens",
-          "dessiner ou écrire|art+let"
+          "ويكاند فاضي، تفضل...",
+          "نصنع ولا نبرمج حاجة|inf+ing",
+          "نعاون شكون|san+ens",
+          "نكتب ولا نرسم|art+let"
         ],
         [
-          "Ta matière préférée est…",
-          "maths et physique|sci+ing",
-          "SVT|san+sci",
-          "économie ou histoire|ges+dro"
+          "المادة المفضلة عندك...",
+          "ماط وفيزيك|sci+ing",
+          "علوم (SVT)|san+sci",
+          "اقتصاد ولا تاريخ|ges+dro"
         ],
         [
-          "Dans un groupe, tu es celui qui…",
-          "organise et gère|ges",
-          "explique aux autres|ens",
-          "trouve la solution technique|ing+inf"
+          "في قروب، إنت اللي...",
+          "تنظم وتتصرف|ges",
+          "تفسر للآخرين|ens",
+          "تلقى حلول تقنية|ing+inf"
         ],
         [
-          "Tu te vois travailler…",
-          "en laboratoire|sci",
-          "à l'hôpital|san",
-          "sur un chantier ou en bureau d'études|ing"
+          "تشوف روحك تخدم...",
+          "في لابوراتوار|sci",
+          "في سبيطار|san",
+          "في شانطي ولا بيرو دراسات|ing"
         ],
         [
-          "Ce qui te motive…",
-          "comprendre comment ça marche|sci+inf",
-          "défendre des idées justes|dro",
-          "créer quelque chose de beau|art"
+          "اللي يشجعك أكثر...",
+          "تفهم كيفاش تخدم الماكينات|sci+inf",
+          "تدافع على الأفكار العادلة|dro",
+          "تخلق حاجة مزيانة|art"
         ],
         [
-          "Face à un problème, tu…",
-          "fais un schéma ou un algorithme|inf+ing",
-          "cherches les règles|dro+ges",
-          "écoutes les personnes concernées|san+ens"
+          "كي تعرضك مشكلة...",
+          "تعمل شيما (Schéma) ولا كود|inf+ing",
+          "تلوج على القوانين والقواعد|dro+ges",
+          "تسمع العباد المعنية|san+ens"
         ],
         [
-          "Parmi ces métiers, le plus tentant…",
-          "ingénieur|ing",
-          "enseignant|ens",
-          "chercheur|sci"
+          "من الخدم هاذم، أناهي اللي تعجبك؟",
+          "مهندس|ing",
+          "أستاذ / معلم|ens",
+          "باحث|sci"
         ],
         [
-          "Les chiffres, pour toi…",
-          "un plaisir|inf+ges+sci",
-          "un outil|ing",
-          "moins que les mots|let+dro"
+          "الأرقام بالنسبة ليك...",
+          "غرام|inf+ges+sci",
+          "وسيلة باش نخدم بيها|ing",
+          "ما نحبهمش برشا|let+dro"
         ],
         [
-          "Tu es plus à l'aise pour…",
-          "parler en public|dro+ens",
-          "travailler seul(e) sur un projet|inf+sci",
-          "travailler avec tes mains|ing+art"
+          "ترتاح أكثر كي...",
+          "تحكي قدام العباد|dro+ens",
+          "تخدم وحدك على بروجي|inf+sci",
+          "تخدم بيديك|ing+art"
         ],
         [
-          "Un reportage t'accroche s'il parle de…",
-          "nouvelles technologies|inf+ing",
-          "santé et corps humain|san",
-          "économie et entreprises|ges"
+          "روبرتاج يشد انتباهك كان يحكي على...",
+          "تكنولوجيات جديدة|inf+ing",
+          "الصحة وبدن الإنسان|san",
+          "الاقتصاد والشركات|ges"
         ],
         [
-          "Les langues et la culture, c'est…",
-          "une passion|let+art",
-          "un outil de travail|ges+dro",
-          "pas ma priorité|sci+ing"
+          "اللغات والثقافة، بالنسبة ليك...",
+          "غرام كبير|let+art",
+          "وسيلة خدمة|ges+dro",
+          "موش أولويتي|sci+ing"
         ],
         [
-          "En classe, tu préfères…",
-          "les expériences et les TP|sci+san",
-          "les débats et exposés|dro+let",
-          "les exercices de logique|inf+ing"
+          "في الكلاس، تفضل...",
+          "التجارب والـ TP|sci+san",
+          "النقاشات والـ Exposés|dro+let",
+          "التمارين اللي فيها لوجيك|inf+ing"
         ],
         [
-          "Ton rêve…",
-          "créer ma propre entreprise|ges",
-          "inventer quelque chose|ing+sci",
-          "changer la société|dro+ens"
+          "حلمك...",
+          "نحل مشروعي الخاص|ges",
+          "نخترع حاجة جديدة|ing+sci",
+          "نبدل المجتمع|dro+ens"
         ],
         [
-          "Tu te sens prêt(e) à…",
-          "prendre des décisions vitales|san",
-          "gérer des budgets|ges",
-          "réparer des pannes complexes|ing+inf"
+          "تحس روحك مستعد باش...",
+          "تاخو قرارات مصيرية ومستعجلة|san",
+          "تتصرف في فلوس وميزانيات|ges",
+          "تصلح أعطاب معقدة|ing+inf"
         ],
         [
-          "Tu es attiré(e) par…",
-          "les bâtiments et les villes|ing+art",
-          "l'ordinateur et l'IA|inf",
-          "les gens et leur comportement|ens+san"
+          "تميل أكثر لـ...",
+          "البنيان والمدن|ing+art",
+          "البيسي والذكاء الاصطناعي|inf",
+          "العباد وتصرفاتهم|ens+san"
         ],
         [
-          "Ton style de travail…",
-          "une routine claire|ges+dro",
-          "des défis nouveaux|inf+sci",
-          "une création libre|art+let"
+          "طريقة خدمتك...",
+          "روتين واضح ومريقل|ges+dro",
+          "تحديات جديدة كل يوم|inf+sci",
+          "حرية في الابتكار|art+let"
         ],
         [
-          "Pour ton avenir, tu vises…",
-          "la stabilité dans la fonction publique|dro+ens",
-          "un bon salaire dans la tech ou la finance|inf+ges",
-          "l'utilité sociale|san+ens"
+          "لمستقبلك، تلوج على...",
+          "الاستقرار في الوظيفة العمومية|dro+ens",
+          "شهرية قوية في الـ Tech ولا المالية|inf+ges",
+          "تنفع المجتمع|san+ens"
         ],
         [
-          "Ta journée idéale…",
-          "sur le terrain|ing+san",
-          "au bureau|ges+inf",
-          "en classe ou en atelier|ens+art"
+          "النهار المزيان عندك...",
+          "في الميدان (Terrain)|ing+san",
+          "في البيرو|ges+inf",
+          "في الكلاس ولا أتوليي|ens+art"
         ],
         [
-          "Tu aimes comprendre…",
-          "le vivant|san+sci",
-          "les lois|dro",
-          "les marchés|ges"
+          "تحب تفهم...",
+          "الكائنات الحية|san+sci",
+          "القوانين|dro",
+          "الأسواق|ges"
         ],
         [
-          "Pour toi, réussir c'est…",
-          "être un expert technique reconnu|ing+inf+sci",
-          "aider les autres|san+ens",
-          "diriger et convaincre|ges+dro+let"
+          "النجاح بالنسبة ليك هو...",
+          "تولي خبير تقني معروف|ing+inf+sci",
+          "تعاون العباد|san+ens",
+          "تقود وتقنع|ges+dro+let"
         ]
       ]
     },
     {
       "id": "prepa",
-      "title": "Quel type d'ingénieur pour toi ? (10 questions)",
+      "title": "شنوة نوع المهندس اللي يواتيك؟ (10 أسئلة)",
       "domains": {
-        "inf": "Génie informatique et data",
-        "civ": "Génie civil",
-        "ele": "Génie électrique et télécoms",
-        "mec": "Génie mécanique",
-        "ind": "Génie industriel",
-        "bio": "Génie chimique et biologique"
+        "inf": "هندسة إعلامية وData",
+        "civ": "هندسة مدنية",
+        "ele": "هندسة كهربائية واتصالات",
+        "mec": "هندسة ميكانيكية",
+        "ind": "هندسة صناعية",
+        "bio": "هندسة كيميائية وبيولوجية"
       },
       "questions": [
         [
-          "Ton projet préféré…",
-          "une application ou une IA|inf",
-          "un pont ou un barrage|civ",
-          "un moteur ou un robot|mec"
+          "المشروع المفضل متاعك...",
+          "تطبيقة ولا ذكاء اصطناعي (IA)|inf",
+          "قنطرة ولا سد|civ",
+          "موتور ولا روبوت|mec"
         ],
         [
-          "Tu préfères…",
-          "un circuit ou un réseau télécom|ele",
-          "organiser une usine|ind",
-          "un procédé chimique ou un médicament|bio"
+          "تفضل...",
+          "سيركوي ولا شبكة اتصالات|ele",
+          "تنظم معمل|ind",
+          "تفاعل كيميائي ولا دواء|bio"
         ],
         [
-          "En TP, tu préfères…",
-          "programmer|inf",
-          "l'électronique|ele",
-          "les matériaux et la mécanique|mec"
+          "في الـ TP، تفضل...",
+          "البرمجة|inf",
+          "الإلكترونيك|ele",
+          "المواد والميكانيك|mec"
         ],
         [
-          "Tu te vois plutôt…",
-          "sur un chantier|civ",
-          "dans une chaîne de production|ind",
-          "en laboratoire|bio"
+          "تشوف روحك أكثر...",
+          "في شانطي|civ",
+          "في سلسلة إنتاج|ind",
+          "في لابوراتوار|bio"
         ],
         [
-          "Les maths qui te plaisent…",
-          "algorithmique et probabilités|inf+ind",
-          "signaux et ondes|ele",
-          "mécanique des structures|civ+mec"
+          "الماط اللي يعجبك...",
+          "الخوارزميات والاحتمالات|inf+ind",
+          "الإشارات والموجات (Signaux)|ele",
+          "ميكانيك الهياكل|civ+mec"
         ],
         [
-          "Après le diplôme…",
-          "une startup tech|inf+ele",
-          "un grand groupe industriel|ind+mec",
-          "un bureau d'études|civ"
+          "بعد التخرج...",
+          "ستارتاب (Startup)|inf+ele",
+          "مجموعة صناعية كبيرة|ind+mec",
+          "بيرو دراسات (Bureau d'études)|civ"
         ],
         [
-          "Tu es attiré(e) par…",
-          "les données et l'IA|inf+ind",
-          "les énergies renouvelables|ele+mec",
-          "l'environnement et l'eau|bio+civ"
+          "تجذبك...",
+          "المعطيات (Data) والـ IA|inf+ind",
+          "الطاقات المتجددة|ele+mec",
+          "البيئة والماء|bio+civ"
         ],
         [
-          "Tu préfères optimiser…",
-          "un processus|ind",
-          "un code|inf",
-          "un matériau ou un produit|bio+mec"
+          "تفضل تحسّن (Optimiser)...",
+          "طريقة إنتاج (Processus)|ind",
+          "كود برمجة|inf",
+          "مادة ولا برودوي|bio+mec"
         ],
         [
-          "Ton cadre de travail idéal…",
-          "devant l'ordinateur|inf+ele",
-          "sur le terrain|civ+mec",
-          "en atelier ou en labo|bio+ind"
+          "جو الخدمة اللي يواتيك...",
+          "قدام البيسي|inf+ele",
+          "في الميدان / الشانطي|civ+mec",
+          "في ورشة ولا لابو|bio+ind"
         ],
         [
-          "Ta priorité de carrière…",
-          "évoluer vers le management|ind",
-          "une expertise technique pointue|inf+ele",
-          "construire des infrastructures|civ"
+          "أولويتك في الكاريير...",
+          "تتطور في الإدارة (Management)|ind",
+          "تولي خبير تقني (Expert)|inf+ele",
+          "تبني بنية تحتية ومشاريع|civ"
         ]
       ]
     }
   ]
-}
+} 

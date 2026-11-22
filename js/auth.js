@@ -8,14 +8,14 @@ const Auth={
   },
   async signup(d){
     const login=d.pseudo.toLowerCase();
-    if((await api("/users?login="+login)).length)throw new Error("Ce pseudo est déjà pris. Choisis-en un autre.");
+    if((await api("/users?login="+login)).length)throw new Error("الـ Pseudo هذا فما شكون خذاه. اختار واحد آخر.");
     const r=()=>Math.random().toString(36).slice(2,6).toUpperCase();
     const u=await api("/users","POST",{fg:null,mbti:null,test:null,read:[],...d,login,code:"KH-"+r()+"-"+r(),created:new Date().toISOString().slice(0,10)});
     this.set(u);return u.code;
   },
   async login(pseudo,pw){
     const l=await api("/users?login="+pseudo.toLowerCase()+"&pw="+encodeURIComponent(pw));
-    if(!l.length)throw new Error("Pseudo ou mot de passe incorrect.");
+    if(!l.length)throw new Error("الـ Pseudo ولا المودباس غالطين.");
     this.set(l[0]);
   },
   async update(p){const u=await api("/users/"+this.me.id,"PATCH",p);this.set(u);return u},
