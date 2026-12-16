@@ -1,0 +1,10 @@
+{
+  "name": "khotwa-web",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "start": "node -e \"const fs=require('fs'),cp=require('child_process');if(!fs.existsSync('backend/node_modules/json-server'))cp.execSync('npm --prefix backend install --no-audit --no-fund',{stdio:'inherit'});cp.execSync('npm --prefix backend start',{stdio:'inherit'})\"",
+    "api": "npm start",
+    "test": "node scripts/test.js"
+  }
+}
