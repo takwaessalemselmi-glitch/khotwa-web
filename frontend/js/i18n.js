@@ -52,7 +52,8 @@ const I18N_FR={
   prep:{
     MP:"Maths-Physique (MP)",
     PC:"Physique-Chimie (PC)",
-    PT:"Physique-Technologie (PT)"
+    PT:"Physique-Technologie (PT)",
+    BG:"Biologie-Géologie (BG)"
   },
   levels:{bac:"Bac",prepa:"Prépa",licence:"Licence"},
   cats:{
@@ -105,7 +106,7 @@ const I18N_FR={
     "prepa-ele":{nom:"Génie Électrique & Télécoms",desc:"ENIT, SUP'COM et EPT : énergie, automatique, électronique et réseaux.",metiers:"Ingénieur télécoms, électricité, énergies renouvelables"},
     "prepa-mec":{nom:"Génie Mécanique",desc:"ENIT (Mécanique) : conception, fabrication et maintenance des systèmes mécaniques.",metiers:"Ingénieur mécanique, production, maintenance industrielle"},
     "prepa-ind":{nom:"Génie Industriel",desc:"ENIT (Industriel, Modélisation, Techniques avancées) et EPT : organisation de production, qualité et logistique.",metiers:"Ingénieur industriel, logistique, qualité"},
-    "prepa-bio":{nom:"Génie Chimique & Biologique",desc:"ENIG (Génie Chimique-Procédés) et ENIS (Génie Biologique & Matériaux) : chimie industrielle, pharmacie, agroalimentaire et environnement.",metiers:"Ingénieur chimiste, biotechnologie, qualité, environnement"}
+    "prepa-bio":{nom:"Génie Chimique & Biologique",desc:"ENIG (Génie Chimique-Procédés pour PC) et ENIS (Génie Biologique & Géo-ressources pour BG ; Matériaux pour MP/PC/PT).",metiers:"Ingénieur chimiste, biotechnologie, qualité, environnement"}
   },
   formations:{
     "10301":{nom:"Licence en Sciences de Gestion"},
@@ -152,13 +153,22 @@ const I18N_FR={
     "enit-genie-hydraulique-et-env":{specialty:"Génie Hydraulique et Environnement",loc:"École Nationale d'Ingénieurs de Tunis"},
     "enit-genie-civil":{specialty:"Génie Civil",loc:"École Nationale d'Ingénieurs de Tunis"},
     "enig-genie-chimique":{specialty:"Génie Chimique - Procédés",loc:"École Nationale d'Ingénieurs de Gabès"},
+    "enim-genie-textile":{specialty:"Génie Textile",loc:"École Nationale d'Ingénieurs de Monastir"},
+    "enim-genie-energetique":{specialty:"Génie Énergétique",loc:"École Nationale d'Ingénieurs de Monastir"},
+    "enim-genie-electrique":{specialty:"Génie Électrique",loc:"École Nationale d'Ingénieurs de Monastir"},
+    "enim-genie-mecanique":{specialty:"Génie Mécanique",loc:"École Nationale d'Ingénieurs de Monastir"},
+    "enis-genie-informatique":{specialty:"Génie Informatique",loc:"École Nationale d'Ingénieurs de Sfax"},
+    "enis-genie-electrique":{specialty:"Génie Électrique",loc:"École Nationale d'Ingénieurs de Sfax"},
+    "enis-genie-electromecanique":{specialty:"Génie Électromécanique",loc:"École Nationale d'Ingénieurs de Sfax"},
     "enis-genie-biologique":{specialty:"Génie Biologique",loc:"École Nationale d'Ingénieurs de Sfax"},
-    "enis-genie-materiaux":{specialty:"Génie des Matériaux et Management Industriel",loc:"École Nationale d'Ingénieurs de Sfax"}
+    "enis-genie-materiaux":{specialty:"Génie des Matériaux et Management Industriel",loc:"École Nationale d'Ingénieurs de Sfax"},
+    "enis-genie-civil":{specialty:"Génie Civil",loc:"École Nationale d'Ingénieurs de Sfax"},
+    "enis-geo-ressources-env":{specialty:"Géo-ressources et Environnement",loc:"École Nationale d'Ingénieurs de Sfax"}
   },
   checklists:{
     1:{
       title:"Changement de CIN : Élève → Étudiant",
-      heading:"Changement de CIN : Élève → Étudiant 🪪",
+      heading:"Changement de CIN : Élève → Étudiant",
       subtitle:"Mettre à jour ta situation professionnelle à l'entrée à l'université.",
       intro:"En entrant à l'université, tu dois actualiser ton statut professionnel sur ta Carte d'Identité Nationale.",
       steps:[
@@ -176,7 +186,7 @@ const I18N_FR={
     },
     2:{
       title:"Faire un Passeport en tant qu'étudiant",
-      heading:"Passeport pour étudiant ✈️",
+      heading:"Passeport pour étudiant",
       subtitle:"Dossier officiel de passeport ordinaire au tarif étudiant réduit.",
       intro:"Tu veux voyager, faire un stage ou partir en échange universitaire ? Voici le dossier officiel.",
       steps:[
@@ -195,7 +205,7 @@ const I18N_FR={
     },
     3:{
       title:"Carte Technologique Internationale (CTI)",
-      heading:"Carte Technologique Internationale 💳",
+      heading:"Carte Technologique Internationale (CTI)",
       subtitle:"Obtenir la carte prépayée en devises via La Poste (1 000 DT/an)",
       intro:"Carte prépayée en devises pour payer logiciels, hébergement, formations et abonnements internationaux en ligne.",
       steps:[
@@ -212,7 +222,7 @@ const I18N_FR={
     },
     4:{
       title:"Dossier de Bourse Universitaire",
-      heading:"Dossier de Bourse Universitaire 🎓",
+      heading:"Dossier de Bourse Universitaire",
       subtitle:"Inscription en ligne et pièces justificatives pour la bourse ou prêt.",
       intro:"La demande se fait d'abord en ligne sur le site de l'Office des Œuvres Universitaires de ta région (Nord, Centre ou Sud).",
       steps:[
@@ -231,7 +241,7 @@ const I18N_FR={
     },
     5:{
       title:"Foyer Universitaire (OOUS / OOUN / OOUC)",
-      heading:"Hébergement & Foyer Universitaire 🏠",
+      heading:"Hébergement & Foyer Universitaire",
       subtitle:"Demande de logement en foyer public et dossier d'affectation.",
       intro:"Attribué aux étudiants de moins de 26 ans dont le domicile familial est à 30 km ou plus de l'université.",
       steps:[
@@ -248,7 +258,7 @@ const I18N_FR={
     },
     6:{
       title:"Carnet Blanc & Aide Sociale (Amen Social)",
-      heading:"Carnet Blanc & Aide Sociale 📒",
+      heading:"Carnet Blanc & Aide Sociale",
       subtitle:"Carte de soins gratuits/réduits et aides sociales universitaires.",
       intro:"Le programme Amen Social (Ministère des Affaires Sociales) offre soins et aides à la rentrée et améliore le score pour bourses/foyers.",
       steps:[
@@ -309,15 +319,17 @@ const I18N_FR={
     }
   },
   tips:{
-    1:{cat:"Budget",title:"Comment ne pas dépenser tout ton budget du mois en 1 semaine ?",body:["Le lundi tu te sens millionnaire, et le vendredi tu comptes tes pièces pour un café ? Bienvenue dans la vie étudiante ! 😂","Dès que la bourse ou l'argent de poche arrive, les plans s'enchaînent : cafés, shopping, commandes, sorties du week-end...","Et 5 jours plus tard, il ne reste que 3 DT dans le portefeuille jusqu'à la fin du mois. 💀","## 1. Avant de dépenser, connais ton vrai budget","Calcule d'abord ce qui est obligatoire : transport, repas, copies. Tout ton budget n'est pas de l'argent libre !","## 2. La règle 50/30/20… version étudiant","Répartis ton argent : 50 % pour l'essentiel, 30 % pour le personnel, 20 % pour les imprévus.","## 3. Méfie-toi des « petits 2 ou 3 dinars »","Un café par-ci, un snack par-là : cumulés sur le mois, ce sont ces petites dépenses qui vident le portefeuille."]},
-    2:{cat:"Survie",title:"Comment j'ai survécu une semaine entière avec 10 DT ?",body:["10 dinars, 7 jours, et un étudiant… mission impossible ou défi relevable ?","Imagine te réveiller lundi avec un seul billet de 10 DT jusqu'au prochain virement. Mode survie activé. 💀","## Lundi : faire l'inventaire","Avant d'acheter quoi que ce soit, regarde ce qu'il y a déjà à la maison (pâtes, pain, œufs). Règle n°1 : ne rachète pas ce que tu as déjà.","## Mardi : adieu la livraison !","Le pire ennemi du budget, c'est le fast-food quotidien. Prépare un repas simple chez toi.","## Mercredi : redécouvrir la valeur du dinar","Avec un budget serré, on réfléchit deux fois avant chaque achat : est-ce indispensable aujourd'hui ?"]},
-    3:{cat:"Bons Plans",title:"Carte étudiant : juste un bout de plastique ou un vrai passeport de réducs ?",body:["On la sort à l'inscription puis on l'oublie dans son portefeuille… pourtant ta carte étudiant vaut plus que tu ne le penses ! 👀","## 1. Réductions : demande avant de payer !","Plusieurs librairies, salles de sport, cinémas et commerces proposent des tarifs réduits aux étudiants.","## 2. Transport : ne paie pas plein tarif","Selon ton réseau de transport, la carte étudiant te donne droit à des abonnements préférentiels.","## 3. Culture & loisirs à petit prix","Guette les tarifs étudiants et journées portes ouvertes dans les espaces culturels."]},
-    4:{cat:"Prépa",title:"La méthode Pomodoro",body:["25 minutes de concentration intense suivies de 5 minutes de pause. Après 4 cycles, prends une vraie pause de 20 minutes."]},
-    5:{cat:"Prépa",title:"Réduire le stress avant le concours",body:["Pratique la respiration régulière : inspire 5 secondes, expire 5 secondes pendant 5 minutes pour calmer le rythme cardiaque."]},
-    6:{cat:"Bac",title:"Bien ordonner tes choix d'orientation",body:["Classe tes vœux de ta filière coup de cœur vers les choix les plus sûrs, en vérifiant toujours les scores des années précédentes."]},
-    7:{cat:"Bac",title:"Ne décide jamais sous la pression",body:["Parle avec un conseiller d'orientation avant de valider ta fiche de vœux, pas uniquement selon les avis autour de toi."]},
-    8:{cat:"Licence",title:"Préparer ton dossier de concours en avance",body:["Rassemble tes relevés de notes, ton CV et ta lettre de motivation bien avant l'ouverture officielle des inscriptions."]},
-    9:{cat:"Bien-être",title:"Dors avant d'ajouter une heure de révision",body:["Un sommeil régulier consolide beaucoup mieux la mémoire qu'une heure de révision fatiguée tard la nuit."]}
+    1:{cat:"Budget",title:"Comment ne pas dépenser tout ton budget du mois en 1 semaine ?",body:["Le lundi tu te sens millionnaire, et le vendredi tu comptes tes pièces pour un café ? Bienvenue dans la vie étudiante !","Dès que la bourse ou l'argent de poche arrive, les plans s'enchaînent : cafés, shopping, commandes, sorties du week-end...","Et 5 jours plus tard, il ne reste que 3 DT dans le portefeuille jusqu'à la fin du mois.","## 1. Avant de dépenser, connais ton vrai budget","Calcule d'abord ce qui est obligatoire : transport, repas, loyer. Tout ton budget n'est pas de l'argent libre !","## 2. La règle 50/30/20… version étudiant","Répartis ton argent : 50 % pour l'essentiel, 30 % pour le personnel, 20 % pour les imprévus.","## 3. Méfie-toi des « petits 2 ou 3 dinars »","Un café par-ci, un snack par-là : cumulés sur le mois, ce sont ces petites dépenses qui vident le portefeuille."],srcLabel:"OOUN — Bourses & Aides Universitaires"},
+    2:{cat:"Survie",title:"Comment j'ai survécu une semaine entière avec 10 DT ? (Expérience en foyer)",body:["10 dinars, 7 jours, et un étudiant… mission impossible ou défi relevable ?","Imagine te réveiller lundi avec un seul billet de 10 DT jusqu'au prochain virement.","## Lundi : faire l'inventaire","Avant d'acheter quoi que ce soit, regarde ce qu'il y a déjà à la maison ou au foyer (pâtes, couscous, œufs, pain). Règle n°1 : ne rachète pas ce que tu as déjà.","## Mardi : profite du Resto U !","Le repas au restaurant universitaire coûte 200 millimes : c'est le meilleur moyen de manger chaud et équilibré en fin de mois sans ruiner ton budget.","## Mercredi : redécouvrir la valeur du dinar","Avec un budget serré, on réfléchit deux fois avant chaque achat : est-ce indispensable aujourd'hui ?"],srcLabel:"OOUN — Restauration Universitaire en Tunisie"},
+    3:{cat:"Bons Plans",title:"Carte étudiant : bien plus qu'une simple carte dans le portefeuille !",body:["On la sort à l'inscription puis on l'oublie dans son portefeuille… pourtant ta carte étudiant te fait économiser énormément !","## 1. Abonnement transport public (TRANSTU / Régional)","Première démarche de l'année : fais ton abonnement métro/bus/train avec ton attestation d'inscription pour économiser plus de 70 % sur tes trajets.","## 2. Réductions culture, librairies & cinéma","Plusieurs librairies, musées, cinémas et espaces culturels tunisiens appliquent un tarif réduit étudiant sur présentation de la carte.","## 3. Outils numériques gratuits avec l'e-mail universitaire","De nombreuses plateformes (GitHub Student Pack, JetBrains, Notion, Canva Education) offrent des licences gratuites avec ton adresse rnu.tn ou ucar.tn."],srcLabel:"GitHub Student Developer Pack — Avantages étudiants"},
+    4:{cat:"Prépa",title:"La méthode Pomodoro en Prépa : réviser efficacement sans s'épuiser",body:["En Prépa, le problème n'est pas le manque d'heures mais la perte de concentration après une longue journée de cours et TD.","## Comment l'appliquer concrètement ?","Travaille par blocs de 25 minutes sans aucune distraction (téléphone dans une autre pièce), puis prends 5 minutes pour bouger et boire de l'eau. Après 4 cycles, fais une vraie pause de 20 minutes.","## Retour d'expérience d'étudiants en Tunisie","Beaucoup d'étudiants à l'IPEIT et l'IPEIEM constatent que 3 heures en mode Pomodoro valent largement 7 heures entrecoupées de notifications."],srcLabel:"Guide officiel de la méthode Pomodoro"},
+    5:{cat:"Prépa",title:"Expérience Prépa : gérer le stress avant les DS et le Concours National",body:["La pression durant les deux années de prépa est normale, mais mal gérée elle peut gâcher des mois d'efforts le jour de l'épreuve.","## 1. Ne te compare pas en permanence aux autres","Chacun a son rythme. Se comparer aux autres augmente l'anxiété sans améliorer tes notes. Concentre-toi sur ta propre progression de DS en DS.","## 2. Respiration 5-5 avant l'épreuve","Inspire 5 secondes puis expire 5 secondes pendant 3 minutes avant le sujet : cela calme le rythme cardiaque et clarifie l'esprit.","## 3. Travaille les annales en conditions réelles","Au second semestre, fais les anciens sujets du Concours National au chronomètre pour apprendre à sélectionner les questions rentables."],srcLabel:"Portail National des Concours d'Ingénieurs"},
+    6:{cat:"Bac",title:"Orientation Bac en Tunisie : comment classer tes 10 vœux intelligemment ?",body:["Beaucoup de bacheliers font la même erreur : ne mettre que des filières hors de portée, ou classer en 1er une filière qu'ils n'aiment pas juste parce que leur score est élevé.","## La règle d'or du classement","1. Vœux 1 à 3 : tes filières coup de cœur. 2. Vœux 4 à 7 : des choix réalistes et équilibrés. 3. Vœux 8 à 10 : des choix de sécurité pour ne jamais rester sans affectation.","## Pense au bonus géographique (+7 %)","Vérifie toujours dans le guide officiel si la formation est dans ta région et ouvre droit aux +7 % : cela peut inverser ton classement."],srcLabel:"Portail National d'Orientation Universitaire (orientation.tn)"},
+    7:{cat:"Bac",title:"Expérience bachelier : réussir sa 1ère année à la Fac malgré la liberté totale",body:["Le grand choc entre le lycée et l'université : personne ne vérifie tes absences chaque matin ni tes cahiers.","## 1. Ne reporte jamais les TD jusqu'aux examens","Les étudiants qui valident dès juin sans rattrapage sont ceux qui refont les fiches de TD chaque semaine, pas les 10 derniers jours.","## 2. Choisis un petit groupe de travail sérieux","Ton entourage en 1ère année fait la différence : un binôme ou trinôme motivé pour partager les résumés te garde sur les rails.","## 3. Décide en connaissance de cause","Écoute ta famille, mais échange aussi avec des étudiants déjà inscrits dans la filière pour connaître les matières et débouchés réels."],srcLabel:"Ministère de l'Enseignement Supérieur (mes.tn)"},
+    8:{cat:"Licence",title:"Étudiants en Licence : préparer son dossier Master ou Concours Ingénieur",body:["En Licence, la différence entre un dossier retenu en Master / Concours Spécifique et un refus se joue souvent sur l'anticipation.","## 1. Archive tous tes relevés de notes dès le S1","Garde des copies numériques et papier de chaque relevé et attestation de présence : les délais de dépôt sont souvent très courts.","## 2. Valorise tes projets et ton CV","Pour le Concours Spécifique d'ingénieurs sur dossier, les stages, projets GitHub et engagements associatifs pèsent lourd.","## 3. Rédige une lettre de motivation ciblée","N'envoie jamais la même lettre générique : cite l'école, le parcours visé et ton projet professionnel."],srcLabel:"Concours Spécifique Ingénieurs (MESRS)"},
+    9:{cat:"Bien-être",title:"Sommeil & santé mentale : pourquoi les nuits blanches nuisent à tes notes ?",body:["L'habitude de « dormir 3h pour finir le chapitre » est très répandue avant les examens, mais scientifiquement c'est la cause n°1 des trous de mémoire.","## Pourquoi le sommeil est indispensable à la mémoire ?","Pendant le sommeil profond, le cerveau trie et consolide ce que tu as révisé. Réviser épuisé te fait relire la même ligne 4 fois sans rien retenir.","## Une routine simple qui fonctionne","Vise au moins 7h de sommeil régulier, réduis le café après 16h, et marche 20 minutes par jour pour évacuer le stress."],srcLabel:"OMS — Santé mentale et hygiène du sommeil"},
+    10:{cat:"Prépa",title:"Témoignage étudiant tunisien : comment j'ai réussi le Concours National Prépa",body:["La Prépa (MP / PC / PT / BG) est un marathon sur 2 ans, pas un sprint d'une semaine.","## 1. Fais tes propres fiches synthétiques","Ne recopie pas tout le cours : crée de petites fiches avec les théorèmes clés, leurs hypothèses d'application et tes erreurs fréquentes en DS.","## 2. La qualité des exercices prime sur la quantité","Mieux vaut résoudre 5 exercices difficiles en profondeur que 30 exercices répétitifs.","## 3. Ne néglige pas les matières dites secondaires","En Tunisie, l'écart au classement final se joue très souvent en français, anglais et informatique."],srcLabel:"DGET — Rapports et annales du Concours National"},
+    11:{cat:"Licence",title:"Témoignage Licence : décrocher son premier stage et PFE en Tunisie",body:["La plus grande inquiétude en 3ème année de Licence est de trouver un sujet de PFE et une entreprise d'accueil.","## 1. Commence dès novembre, pas en février","Les grandes entreprises et startups en Tunisie ouvrent leurs campagnes PFE dès l'automne : postuler tôt double tes chances.","## 2. Soigne LinkedIn et tes candidatures directes","Envoie un message court et précis aux responsables techniques avec le lien vers ton portfolio ou GitHub, pas seulement un CV générique.","## 3. Active le réseau des anciens et enseignants","Demande conseil à tes encadrants et aux anciens diplômés de ta faculté : beaucoup d'offres circulent par recommandation."],srcLabel:"ANETI — Emploi et stages en Tunisie"}
   },
   quizzes:{
     riasec:{

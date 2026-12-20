@@ -1,4 +1,15 @@
-{"name":"khotwa-backend","version":"1.0.0","private":true,
- "description":"API simulée (json-server) qui sert aussi le dossier frontend",
- "scripts":{"start":"json-server --watch db.json --port 3001 --static ../frontend"},
- "devDependencies":{"json-server":"0.17.4"}}
+{
+  "name": "khotwa-backend",
+  "version": "1.0.0",
+  "private": true,
+  "description": "API Khotwa (json-server + authentification OTP) qui sert aussi le dossier frontend",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "devDependencies": {
+    "json-server": "0.17.4"
+  },
+  "dependencies": {
+    "nodemailer": "^10.6.8"
+  }
+}

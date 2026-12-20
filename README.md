@@ -5,7 +5,7 @@ Plateforme d'orientation universitaire et d'accompagnement administratif pour le
 ```
 khotwa-web-main/
 ├── frontend/   Pages HTML, css/style.css, assets/logo.jpg et js/ (interface utilisateur)
-├── backend/    db.json (base JSON) et package.json (json-server)
+├── backend/    server.js (json-server + OTP), db.json (base JSON) et package.json
 ├── scripts/    test.js (vérification syntaxe, intégrité db.json et tests E2E)
 ├── .vscode/    Démarrage automatique de l'API à l'ouverture du dossier
 ├── start.bat   Double-clic Windows : installe (si besoin), démarre et ouvre le site
@@ -21,29 +21,38 @@ khotwa-web-main/
 1. Double-cliquer sur `start.bat`.
 2. Au premier lancement, `backend/node_modules` est installé automatiquement puis le serveur démarre sur le port `3001`.
 3. Le navigateur s'ouvre automatiquement sur `http://localhost:3001/index.html`.
-   *(Si le port `3001` est déjà utilisé par une instance en cours, `start.bat` ouvre directement le site sans relancer un second serveur.)*
 
 ### Option 2 : Terminal (`npm start`)
-1. Ouvrir un terminal à la racine du projet (là où se trouve `package.json`).
+1. Ouvrir un terminal à la racine du projet.
 2. Lancer :
    ```bash
    npm start
    ```
-3. Ouvrir [http://localhost:3001/index.html](http://localhost:3001/index.html) dans votre navigateur.
+3. Ouvrir [http://localhost:3001/index.html](http://localhost:3001/index.html).
+
+### Envoi des vrais e-mails de vérification (OTP)
+Par défaut en local, si aucune clé e-mail n'est configurée, `backend/server.js` affiche le code à 6 chiffres dans la console et dans une bannière de test locale.
+Pour envoyer de vrais e-mails sans passer à un autre backend :
+1. Créer un fichier `backend/.env` avec une clé API gratuite [Resend](https://resend.com) ou [Brevo](https://www.brevo.com) :
+   ```env
+   RESEND_API_KEY=re_xxxxxxxxxxxxx
+   MAIL_FROM=Khotwa <onboarding@resend.dev>
+   ```
+   *(ou `BREVO_API_KEY=...` + `MAIL_FROM=...`)*
+2. Redémarrer `npm start` : les codes OTP à 6 chiffres seront envoyés directement dans la boîte mail de l'étudiant (avec un maximum de 3 renvois par demande).
 
 ### Vérification automatique (`npm test`)
 ```bash
 npm test
 ```
-Vérifie la syntaxe de tous les scripts JS, l'intégrité référentielle et traductions FR de `backend/db.json`, et exécute les tests navigateur (AR/RTL, FR/LTR, RIASEC, auth SHA-256 + récupération par code, mobile 375px).
 
 ## Fonctionnalités principales
-- **Bilingue AR / FR :** Bouton de bascule instantanée dans l'en-tête (`RTL` ↔ `LTR`).
+- **Authentification par E-mail & Mot de passe :**
+  - Inscription en **3 étapes** (Compte → Niveau/Dossier → Code de vérification à 6 chiffres envoyé par e-mail, max 3 renvois).
+  - Connexion directe par **e-mail + mot de passe** (aucun code demandé lors des connexions suivantes).
+  - Mot de passe oublié par code e-mail (max 3 renvois) et hachage SHA-256.
+- **Bilingue AR / FR :** Bascule instantanée `RTL` ↔ `LTR`.
 - **Orientation (Bac & Prépa) :**
-  - Calculateur FG (`sections` & `regions` tunisiens avec bonus géographique +7 % hors médecine/prépas).
-  - Test d'intérêts **RIASEC (Holland)** à 24 affirmations (échelle de Likert 1–5) + profil à 6 axes et code à 3 lettres.
-  - Questionnaires approfondis **Bac (20 questions)** et **Prépa (10 questions)** avec pondération normalisée et vérification d'éligibilité par section.
-  - Explorateur et filtres des formations (`domaine.html`), avec liste de vœux ordonnée (10 choix Bac, 5 Prépa).
-- **Tableau de bord pratique (`dashboard.html`) :** Onglet **Ma progression** (indicateurs visuels, choix, résultats, calendrier) séparé de l'onglet **Paramètres & Profil** (dossier scolaire, infos personnelles, changement de mot de passe, session).
-- **Comptes & sécurité :** Nom d'utilisateur + mot de passe haché en SHA-256 (Web Crypto) et récupération de compte via le code `KH-XXXX-XXXX`.
-- **Papiers & Actualités :** Sources officielles tunisiennes vérifiées (voir aussi `Khotwa_Sources_Officielles_Tunisie.pdf`) et impression propre des checklists (`papiers.html`).
+  - Calculateur FG (+7 % géographique hors médecine/prépas) et données **ENIM (Monastir)**, **ENIS (Sfax)**, **ENIT**, **ENSI**, **SUP'COM**, **EPT**, **ENIG** avec filières **MP, PC, PT et BG**.
+  - Test d'intérêts **RIASEC (Holland)** à 24 affirmations (échelle de Likert 1–5) + questionnaires approfondis **Bac (20 questions)** et **Prépa (10 questions)**.
+- **Tableau de bord pratique (`dashboard.html`) :** Onglet **Ma progression** séparé de **Paramètres & Profil**, interface épurée avec icônes SVG.

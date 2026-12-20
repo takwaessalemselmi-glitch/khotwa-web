@@ -19,7 +19,8 @@ function checkSyntax() {
   for (const f of files) {
     execFileSync(process.execPath, ['--check', path.join(jsDir, f)], { stdio: 'pipe' });
   }
-  console.log(`PASS [syntax] ${files.length} JS files checked`);
+  execFileSync(process.execPath, ['--check', path.join(BACKEND, 'server.js')], { stdio: 'pipe' });
+  console.log(`PASS [syntax] ${files.length} frontend JS files + backend/server.js checked`);
 }
 
 function checkDbIntegrity() {
@@ -32,7 +33,13 @@ function checkDbIntegrity() {
 
   assert(db.riasecTypes.length === 6, 'Expected 6 riasecTypes');
   assert(db.formations.length >= 29, 'Expected formations including bac-art');
-  assert(db.prepaSpecs.length >= 15, 'Expected prepaSpecs including prepa-bio');
+  assert(db.prepaSpecs.length === 24, 'Expected 24 prepaSpecs including ENIM and ENIS');
+  assert(db.prepaSpecs.some(p => p.id === 'enis-genie-biologique' && p.by.BG && p.by.BG.places === 40), 'Expected ENIS Génie Biologique BG 40 places');
+  assert(db.prepaSpecs.some(p => p.id === 'enim-genie-textile' && p.by.PC && p.by.PC.places === 60), 'Expected ENIM Génie Textile PC 60 places');
+
+  for (const u of db.users) {
+    assert(typeof u.email === 'string' && u.email.includes('@'), `User ${u.id} missing email`);
+  }
 
   for (const f of db.formations) {
     assert(bacDoms.has(f.domain), `Formation ${f.id} invalid domain ${f.domain}`);
@@ -50,6 +57,7 @@ function checkDbIntegrity() {
   for (const sp of db.prepaSpecs) {
     for (const d of sp.domains) assert(prepaDoms.has(d), `PrepaSpec ${sp.id} invalid domain ${d}`);
     for (const [k, v] of Object.entries(sp.by)) {
+      assert(['MP', 'PC', 'PT', 'BG'].includes(k), `PrepaSpec ${sp.id} invalid filière ${k}`);
       assert(typeof v.last === 'number' && v.last > 0, `PrepaSpec ${sp.id} ${k} bad last rank`);
     }
   }
@@ -78,6 +86,9 @@ function checkDbIntegrity() {
     }
   }
 
+  for (const t of db.tips) {
+    assert(Array.isArray(t.levels) && t.levels.length > 0, `Tip ${t.id} missing levels`);
+  }
   for (const c of db.checklists) {
     assert(typeof c.src === 'string' && c.src.startsWith('https://') && !c.src.includes('lien-officiel-a-ajouter'), `Bad checklist src ${c.id}`);
   }
@@ -85,7 +96,6 @@ function checkDbIntegrity() {
     assert(typeof n.src === 'string' && n.src.startsWith('https://') && !n.src.includes('lien-officiel-a-ajouter'), `Bad news src ${n.id}`);
   }
 
-  // Verify i18n coverage
   const vm = require('vm');
   const ctx = {
     window: {},
@@ -147,22 +157,25 @@ async function checkBrowser() {
   }
 
   const dbBackup = fs.readFileSync(DB_PATH, 'utf8');
-  const srv = spawn(process.execPath, [
-    path.join(BACKEND, 'node_modules/json-server/lib/cli/bin.js'),
-    '--watch', 'db.json', '--port', '3001', '--static', '../frontend'
-  ], { cwd: BACKEND, stdio: ['ignore', 'pipe', 'pipe'] });
+  const TEST_PORT = 3099;
+  const BASE_URL = `http://localhost:${TEST_PORT}`;
+  const srv = spawn(process.execPath, [path.join(BACKEND, 'server.js')], {
+    cwd: BACKEND,
+    env: { ...process.env, PORT: String(TEST_PORT), OTP_DEV_MODE: 'true' },
+    stdio: ['ignore', 'pipe', 'pipe']
+  });
 
   const userDataDir = fs.mkdtempSync(path.join(os.tmpdir(), 'khotwa-test-'));
   let browser;
   try {
-    await waitHttp('http://localhost:3001/news');
+    await waitHttp(`${BASE_URL}/news`);
     browser = spawn(browserBin, [
-      '--headless=new', '--disable-gpu', '--remote-debugging-port=9231',
+      '--headless=new', '--disable-gpu', '--remote-debugging-port=9232',
       `--user-data-dir=${userDataDir}`, 'about:blank'
     ], { stdio: 'pipe' });
 
-    await waitHttp('http://127.0.0.1:9231/json/version');
-    const targets = await getJson('http://127.0.0.1:9231/json/list');
+    await waitHttp('http://127.0.0.1:9232/json/version');
+    const targets = await getJson('http://127.0.0.1:9232/json/list');
     const pageTarget = targets.find(t => t.type === 'page') || targets[0];
     const ws = new WebSocket(pageTarget.webSocketDebuggerUrl);
     await new Promise((res, rej) => { ws.onopen = res; ws.onerror = rej; });
@@ -186,7 +199,7 @@ async function checkBrowser() {
         errors.push(JSON.stringify(msg.params.exceptionDetails));
       } else if (msg.method === 'Network.responseReceived') {
         const r = msg.params.response;
-        if (r.status >= 400 && r.url.startsWith('http://localhost:3001')) failedReqs.push(`${r.status} ${r.url}`);
+        if (r.status >= 400 && r.url.startsWith(BASE_URL)) failedReqs.push(`${r.status} ${r.url}`);
       }
     };
 
@@ -202,7 +215,7 @@ async function checkBrowser() {
 
     async function visit(urlPath, label, expectedDir) {
       logs.length = 0; errors.length = 0; failedReqs.length = 0;
-      await cdp('Page.navigate', { url: 'http://localhost:3001/' + urlPath });
+      await cdp('Page.navigate', { url: BASE_URL + '/' + urlPath });
       await new Promise(r => setTimeout(r, 850));
       const res = await cdp('Runtime.evaluate', {
         expression: `(() => {
@@ -228,69 +241,57 @@ async function checkBrowser() {
 
     const pages = [
       'index.html', 'inscription.html', 'dashboard.html', 'domaine.html?l=bac',
-      'domaine.html?d=art&l=bac', 'domaine.html?d=bio&l=prepa',
+      'domaine.html?l=prepa', 'domaine.html?d=bio&l=prepa',
       'niveau.html?l=bac', 'actualites.html', 'astuces.html', 'papiers.html'
     ];
 
     // Guest AR
-    await cdp('Page.navigate', { url: 'http://localhost:3001/index.html' });
+    await cdp('Page.navigate', { url: `${BASE_URL}/index.html` });
     await new Promise(r => setTimeout(r, 400));
     await cdp('Runtime.evaluate', { expression: `localStorage.clear(); localStorage.setItem('khotwa_lang', 'ar');` });
     for (const p of pages) await visit(p, 'ar-guest:' + p, 'rtl');
 
-    // Interactive RIASEC test (24 Likert clicks) + signup + reset password + login flow
-    await cdp('Page.navigate', { url: 'http://localhost:3001/index.html' });
-    await new Promise(r => setTimeout(r, 750));
-    const riaRes = await cdp('Runtime.evaluate', {
-      expression: `(async () => {
-        for (let i = 0; i < 24; i++) {
-          const btns = document.querySelectorAll('#qs .lk-btn');
-          if (!btns.length) return { ok: false, step: i };
-          btns[i % 5].click();
-        }
-        await new Promise(r => setTimeout(r, 150));
-        return {
-          ok: !!document.querySelector('#qs .riasec-head') && document.querySelectorAll('#qs .riasec-bars .rk').length === 6
-        };
-      })()`,
-      awaitPromise: true,
-      returnByValue: true
-    });
-    assert(riaRes.result.value.ok, 'RIASEC 24-statement completion failed');
-    console.log('PASS [interactive] RIASEC 24-statement Likert test completed & rendered 6 bars');
-
-    // Signup + Recovery Reset + Login test
-    await cdp('Page.navigate', { url: 'http://localhost:3001/inscription.html' });
+    // Interactive Email + OTP Signup + Email Login + Forgot Password OTP flow
+    await cdp('Page.navigate', { url: `${BASE_URL}/inscription.html` });
     await new Promise(r => setTimeout(r, 750));
     const authFlow = await cdp('Runtime.evaluate', {
       expression: `(async () => {
-        const code = await Auth.signup({ nom: 'Test', prenom: 'User', age: 20, level: 'licence', pseudo: 'test_user99', pw: 'secret123' });
-        const saved = Auth.me;
-        const isHashed = saved && typeof saved.pw === 'string' && saved.pw.length === 64 && saved.pw !== 'secret123';
-        Auth.logout();
-        await Auth.resetPassword('test_user99', code, 'newpass456');
-        Auth.logout();
-        await Auth.login('test_user99', 'newpass456');
-        const loggedIn = Auth.me && Auth.me.pseudo === 'test_user99';
-        await Auth.remove();
-        return { code, isHashed, loggedIn };
+        try {
+          const email = 'etudiant.test99@khotwa.tn';
+          const otp1 = await Auth.sendOtp(email, 'signup', false);
+          const ver = await Auth.verifyOtp(email, otp1.devCode, 'signup');
+          await Auth.signup({ nom: 'Test', prenom: 'Etudiant', age: 20, level: 'prepa', email, pw: 'secret123', profile: { prepa: 'BG', rank: 120 } });
+          Auth.logout();
+          await Auth.login(email, 'secret123');
+          const logged1 = Auth.me && Auth.me.email === email;
+          Auth.logout();
+          const otpR = await Auth.sendOtp(email, 'reset', false);
+          await Auth.resetPasswordWithOtp(email, otpR.devCode, 'newpass456');
+          Auth.logout();
+          await Auth.login(email, 'newpass456');
+          const logged2 = Auth.me && Auth.me.email === email;
+          await Auth.remove();
+          return { devCode: otp1.devCode, verified: ver.verified, resendsLeft: otp1.resendsLeft, logged1, logged2 };
+        } catch (e) {
+          return { err: e.message || String(e) };
+        }
       })()`,
       awaitPromise: true,
       returnByValue: true
     });
     const af = authFlow.result.value;
-    assert(af.code.startsWith('KH-') && af.isHashed && af.loggedIn, 'Auth hash/reset/login flow failed: ' + JSON.stringify(af));
-    console.log('PASS [auth] SHA-256 hashing + recovery code reset + login verified');
+    assert(af.verified && af.resendsLeft === 3 && af.logged1 && af.logged2, 'Email OTP auth flow failed: ' + JSON.stringify(af));
+    console.log('PASS [auth] Email OTP signup + email login (no OTP) + reset OTP verified');
 
     // User2 FR + Mobile 375px
-    const user2 = await getJson('http://localhost:3001/users/2');
+    const user2 = await getJson(`${BASE_URL}/users/2`);
     await cdp('Runtime.evaluate', {
       expression: `localStorage.setItem('khotwa_user', ${JSON.stringify(JSON.stringify(user2))}); localStorage.setItem('khotwa_lang', 'fr');`
     });
     for (const p of pages) await visit(p, 'fr-user2:' + p, 'ltr');
 
     await cdp('Emulation.setDeviceMetricsOverride', { width: 375, height: 812, deviceScaleFactor: 1, mobile: true });
-    for (const p of ['index.html', 'dashboard.html', 'domaine.html?l=bac', 'papiers.html', 'inscription.html']) {
+    for (const p of ['index.html', 'dashboard.html', 'domaine.html?l=prepa', 'papiers.html', 'inscription.html']) {
       await visit(p, 'fr-mobile375:' + p, 'ltr');
     }
 

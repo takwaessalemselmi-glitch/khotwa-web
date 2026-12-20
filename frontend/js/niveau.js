@@ -6,11 +6,11 @@
     const lvl=me?me.level:(new URLSearchParams(location.search).get("l")||"");
     if(!LV[lvl]){
       const d={
-        bac:["🎓",tr("حساب الـFG واختبار من 20 سؤال باش تعرف الشعب اللي تلائمك.","Calcul du score FG et test de 20 questions pour trouver tes filières.")],
-        prepa:["📖",tr("اختبار من 10 أسئلة: شنوة نوع المهندس اللي يلائمك؟","Test de 10 questions : quel profil d'ingénieur te correspond ?")],
-        licence:["💼",tr("مناظرات، ماسترات وقراية في الخارج.","Concours d'ingénieurs, masters et bourses à l'étranger.")]
+        bac:["award",tr("حساب الـFG واختبار من 20 سؤال باش تعرف الشعب اللي تلائمك.","Calcul du score FG et test de 20 questions pour trouver tes filières.")],
+        prepa:["book",tr("اختبار من 10 أسئلة: شنوة نوع المهندس اللي يلائمك؟","Test de 10 questions : quel profil d'ingénieur te correspond ?")],
+        licence:["briefcase",tr("مناظرات، ماسترات وقراية في الخارج.","Concours d'ingénieurs, masters et bourses à l'étranger.")]
       };
-      box.innerHTML=`<div class="sec-h"><h3>${tr("في أي مستوى إنت؟","Quel est ton niveau ?")}</h3><span class="sub">${tr("اختار مستواك باش تكمّل. وكي تعمل حساب، خطوة تحفظ مستواك.","Choisis ton parcours pour continuer. Avec un compte, ton niveau est sauvegardé.")}</span></div><div class="g3">${Object.entries(LV).map(([k,v])=>`<a class="card lvl" href="niveau.html?l=${k}"><div><span class="tile2">${d[k][0]}</span><h4>${v}</h4><p class="muted">${d[k][1]}</p></div><span class="more">${tr("استكشف الدليل ←","Explorer le guide →")}</span></a>`).join("")}</div>`;
+      box.innerHTML=`<div class="sec-h"><h3>${tr("في أي مستوى إنت؟","Quel est ton niveau ?")}</h3><span class="sub">${tr("اختار مستواك باش تكمّل. وكي تعمل حساب، خطوة تحفظ مستواك.","Choisis ton parcours pour continuer. Avec un compte, ton niveau est sauvegardé.")}</span></div><div class="g3">${Object.entries(LV).map(([k,v])=>`<a class="card lvl" href="niveau.html?l=${k}"><div><span class="tile2">${ic(d[k][0])}</span><h4>${v}</h4><p class="muted">${d[k][1]}</p></div><span class="more">${tr("استكشف الدليل ←","Explorer le guide →")}</span></a>`).join("")}</div>`;
       return;
     }
     const exploreHref=lvl==="licence"?"actualites.html":`domaine.html?l=${lvl}`;
@@ -44,8 +44,8 @@
         allSpecs.forEach(sp=>{if(sp.by&&sp.by[p.prepa])(sp.domains||[]).forEach(dc=>eligibleMap.set(dc,(eligibleMap.get(dc)||0)+1));});
         sb.innerHTML=`<h2>${tr("معطياتي الدراسية","Mon dossier scolaire")}</h2><p class="big" style="margin:10px 0">#${esc(p.rank)}</p><p class="muted">${tr("ترتيبي في المناظرة","Mon rang au concours")}</p><p class="sm" style="margin-top:10px">${tr("الشعبة : ","Filière : ")}<strong>${esc(PREP[p.prepa]||p.prepa)}</strong></p><p style="margin-top:14px"><a class="btn sec" href="dashboard.html#settings">${tr("عدّل ترتيبي","Modifier mon rang")}</a></p>`;
       }
-      else if(me)sb.innerHTML=`<h2>${tr("كمّل معطياتك","Complète ton profil")}</h2><p class="sm" style="margin-top:6px">${tr("أدخل شعبتك (MP / PC / PT) وترتيبك باش نعرّفوك بحظوظك.","Renseigne ta filière (MP / PC / PT) et ton rang pour estimer tes chances.")}</p><p style="margin-top:14px"><a class="btn" href="dashboard.html#settings">${tr("كمّل معطياتي","Compléter mon dossier")}</a></p>`;
-      else sb.innerHTML=`<h2>${tr("مسار التحضيرية","Parcours Prépa")}</h2><p class="sm" style="margin-top:6px">${tr("اعمل الاختبار باش تعرف نوع المهندس اللي يلائمك. وكي تسجّل بشعبتك (MP / PC / PT) وترتيبك، نعرّفوك بحظوظك في ENIT وSUP'COM وENSI وEPT.","Passe le test pour identifier ton profil d'ingénieur, puis inscris-toi avec ta filière et ton rang pour estimer tes chances (ENIT, SUP'COM, ENSI, EPT, ENIS, ENIG).")}</p><p style="margin-top:14px"><a class="btn" href="inscription.html">${tr("اعمل حسابك","Créer un compte")}</a></p>`;
+      else if(me)sb.innerHTML=`<h2>${tr("كمّل معطياتك","Complète ton profil")}</h2><p class="sm" style="margin-top:6px">${tr("أدخل شعبتك (MP / PC / PT / BG) وترتيبك باش نعرّفوك بحظوظك.","Renseigne ta filière (MP / PC / PT / BG) et ton rang pour estimer tes chances.")}</p><p style="margin-top:14px"><a class="btn" href="dashboard.html#settings">${tr("كمّل معطياتي","Compléter mon dossier")}</a></p>`;
+      else sb.innerHTML=`<h2>${tr("مسار التحضيرية","Parcours Prépa")}</h2><p class="sm" style="margin-top:6px">${tr("اعمل الاختبار باش تعرف نوع المهندس اللي يلائمك. وكي تسجّل بشعبتك وترتيبك، نعرّفوك بحظوظك في مدارس المهندسين.","Passe le test pour identifier ton profil d'ingénieur, puis inscris-toi avec ta filière et ton rang pour estimer tes chances.")}</p><p style="margin-top:14px"><a class="btn" href="inscription.html">${tr("اعمل حسابك","Créer un compte")}</a></p>`;
     }
     const tb=sec("c7"),q=trQuiz(await api("/quizzes/"+encodeURIComponent(lvl)));
     const res=t=>{

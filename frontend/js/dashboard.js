@@ -4,7 +4,7 @@
   try{
     await Auth.sync();const me=Auth.me;
     if(!me){
-      root.innerHTML=`<section class="card center" style="max-width:560px;margin:40px auto;padding:48px"><div style="font-size:48px">🔒</div><h2 style="margin:12px 0 8px">${tr("حسابك فارغ","Espace réservé")}</h2><p class="sm">${tr("اعمل حسابك باش تحفظ السكور FG، نتائج الاختبارات، رغباتك، تقدّمك في الأوراق والآجال متاعك، وتدير معلوماتك. ما تحتاجش إيميل ولا شبكة اجتماعية: اسم مستخدم وكلمة سر يكفيو.","Créez un compte pour enregistrer votre score FG, vos tests, vos vœux, votre avancement dans les papiers et vos échéances. Aucun e-mail requis.")}</p><p style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:18px"><a class="btn" href="inscription.html">${tr("اعمل حسابك","Créer un compte")}</a><a class="btn sec" href="inscription.html#connexion">${tr("عندي حساب","J'ai déjà un compte")}</a></p></section>`;
+      root.innerHTML=`<section class="card center" style="max-width:560px;margin:40px auto;padding:48px"><div class="m-ic" style="background:var(--mint);color:var(--blue)">${ic("lock")}</div><h2 style="margin:12px 0 8px">${tr("حسابك فارغ","Espace réservé")}</h2><p class="sm">${tr("اعمل حسابك بالبريد الإلكتروني باش تحفظ السكور FG، نتائج الاختبارات، رغباتك، تقدّمك في الأوراق والآجال متاعك.","Créez votre compte par e-mail pour enregistrer votre score FG, vos tests, vos vœux, votre avancement dans les papiers et vos échéances.")}</p><p style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:18px"><a class="btn" href="inscription.html">${tr("اعمل حسابك","Créer un compte")}</a><a class="btn sec" href="inscription.html#connexion">${tr("عندي حساب","J'ai déjà un compte")}</a></p></section>`;
       return;
     }
     const L=me.level,study=L!=="licence";
@@ -57,17 +57,19 @@
       ?esc(trRiasec(riasecTypes.find(x=>x.id===ria.code[0])||{id:ria.code[0],name:""}).name)
       :(mb?esc(mb.name):tr("مازال ما عملتش الاختبار","Test non effectué"));
 
+    const initials=esc((me.prenom?.[0]||"")+(me.nom?.[0]||"")).toUpperCase()||"KH";
+
     const scoreTileHtml=L==="bac"
-      ?`<div class="prog-card"><div class="pc-top"><span class="chip blue">🎯 ${tr("السكور FG","Score FG")}</span><span class="pc-val">${fgVal}</span></div><p class="muted">${secNom?esc(secNom):tr("كمّل معطياتك من الإعدادات","Complétez votre dossier")}</p><a class="more" href="#settings" data-go="settings">${pr?tr("عدّل أعدادك ←","Modifier mes notes →"):tr("كمّل معطياتك ←","Compléter mon profil →")}</a></div>`
+      ?`<div class="prog-card"><div class="pc-top"><span class="chip blue">${ic("target","ic-xs")} ${tr("السكور FG","Score FG")}</span><span class="pc-val">${fgVal}</span></div><p class="muted">${secNom?esc(secNom):tr("كمّل معطياتك من الإعدادات","Complétez votre dossier")}</p><a class="more" href="#settings" data-go="settings">${pr?tr("عدّل أعدادك ←","Modifier mes notes →"):tr("كمّل معطياتك ←","Compléter mon profil →")}</a></div>`
       :L==="prepa"
-      ?`<div class="prog-card"><div class="pc-top"><span class="chip blue">🏆 ${tr("الترتيب","Mon Rang")}</span><span class="pc-val">${pr&&pr.rank?"#"+esc(pr.rank):"—"}</span></div><p class="muted">${pr&&pr.prepa?esc(PREP[pr.prepa]||pr.prepa):tr("كمّل ترتيبك من الإعدادات","Renseignez votre rang")}</p><a class="more" href="#settings" data-go="settings">${pr?tr("عدّل ترتيبك ←","Modifier mon rang →"):tr("أدخل ترتيبك ←","Ajouter mon rang →")}</a></div>`
-      :`<div class="prog-card"><div class="pc-top"><span class="chip blue">📅 ${tr("آجال محفوظة","Échéances suivies")}</span><span class="pc-val">${openFavCount}</span></div><p class="muted">${tr("عروض مفتوحة في روزنامتك","Opportunités actives suivies")}</p><a class="more" href="actualites.html">${tr("تصفّح المناظرات ←","Voir les concours →")}</a></div>`;
+      ?`<div class="prog-card"><div class="pc-top"><span class="chip blue">${ic("award","ic-xs")} ${tr("الترتيب","Mon Rang")}</span><span class="pc-val">${pr&&pr.rank?"#"+esc(pr.rank):"—"}</span></div><p class="muted">${pr&&pr.prepa?esc(PREP[pr.prepa]||pr.prepa):tr("كمّل ترتيبك من الإعدادات","Renseignez votre rang")}</p><a class="more" href="#settings" data-go="settings">${pr?tr("عدّل ترتيبك ←","Modifier mon rang →"):tr("أدخل ترتيبك ←","Ajouter mon rang →")}</a></div>`
+      :`<div class="prog-card"><div class="pc-top"><span class="chip blue">${ic("calendar","ic-xs")} ${tr("آجال محفوظة","Échéances suivies")}</span><span class="pc-val">${openFavCount}</span></div><p class="muted">${tr("عروض مفتوحة في روزنامتك","Opportunités actives suivies")}</p><a class="more" href="actualites.html">${tr("تصفّح المناظرات ←","Voir les concours →")}</a></div>`;
 
     const thirdTileHtml=study
-      ?`<div class="prog-card"><div class="pc-top"><span class="chip ${chCount?"green":"amber"}">⭐ ${tr("رغباتي","Mes choix")}</span><span class="pc-val" id="pc-ch">${chCount}/${chMax}</span></div><div class="pbar${chCount===chMax?" done":""}"><i id="pc-ch-bar" style="width:${chPct}%"></i></div><p class="muted" style="margin-top:8px">${tr("رغبات مرتّبة للتوجيه","Vœux classés par priorité")}</p></div>`
-      :`<div class="prog-card"><div class="pc-top"><span class="chip amber">💡 ${tr("النصائح","Conseils lus")}</span><span class="pc-val">${readCount}/${tips.length}</span></div><div class="pbar${tipsPct===100?" done":""}"><i style="width:${tipsPct}%"></i></div><a class="more" href="astuces.html" style="margin-top:8px;display:inline-block">${tr("كمّل القراءة ←","Lire les guides →")}</a></div>`;
+      ?`<div class="prog-card"><div class="pc-top"><span class="chip ${chCount?"green":"amber"}">${ic("compass","ic-xs")} ${tr("رغباتي","Mes choix")}</span><span class="pc-val" id="pc-ch">${chCount}/${chMax}</span></div><div class="pbar${chCount===chMax?" done":""}"><i id="pc-ch-bar" style="width:${chPct}%"></i></div><p class="muted" style="margin-top:8px">${tr("رغبات مرتّبة للتوجيه","Vœux classés par priorité")}</p></div>`
+      :`<div class="prog-card"><div class="pc-top"><span class="chip amber">${ic("bulb","ic-xs")} ${tr("النصائح","Conseils lus")}</span><span class="pc-val">${readCount}/${tips.length}</span></div><div class="pbar${tipsPct===100?" done":""}"><i style="width:${tipsPct}%"></i></div><a class="more" href="astuces.html" style="margin-top:8px;display:inline-block">${tr("كمّل القراءة ←","Lire les guides →")}</a></div>`;
 
-    const fourthTileHtml=`<div class="prog-card"><div class="pc-top"><span class="chip amber">🧭 RIASEC</span><span class="pc-val">${esc(interestCode)}</span></div><p class="muted">${interestLabel}</p><a class="more" href="index.html#test">${ria?tr("شوف ملفي ←","Voir mon profil →"):tr("اعمل اختبار RIASEC ←","Passer le test RIASEC →")}</a></div>`;
+    const fourthTileHtml=`<div class="prog-card"><div class="pc-top"><span class="chip amber">${ic("compass","ic-xs")} RIASEC</span><span class="pc-val">${esc(interestCode)}</span></div><p class="muted">${interestLabel}</p><a class="more" href="index.html#test">${ria?tr("شوف ملفي ←","Voir mon profil →"):tr("اعمل اختبار RIASEC ←","Passer le test RIASEC →")}</a></div>`;
 
     const interestSectionHtml=ria
       ?riasecResultHtml(ria,riasecTypes,L,allDomaines)
@@ -77,22 +79,22 @@
     root.innerHTML=`
       <section class="card dash-head">
         <div class="dh-user">
-          <span class="avatar dh-av">🎓</span>
+          <span class="avatar dh-av">${initials}</span>
           <div>
             <h2 class="dh-name">${esc(me.prenom)} ${esc(me.nom)}</h2>
-            <p class="sub">@${esc(me.pseudo)} • ${LV[L]||""}${where}</p>
+            <p class="sub"><bdi>${esc(me.email||("@"+me.pseudo))}</bdi> • ${LV[L]||""}${where}</p>
           </div>
         </div>
         <div class="seg dash-tabs" role="tablist" aria-label="${tr("أقسام حسابي","Sections du tableau de bord")}">
-          <button type="button" role="tab" data-tab="progress" aria-selected="${initTab==="progress"}">📊 ${tr("متابعة التقدّم","Ma progression")}</button>
-          <button type="button" role="tab" data-tab="settings" aria-selected="${initTab==="settings"}">⚙️ ${tr("الإعدادات وملفي","Paramètres & Profil")}</button>
+          <button type="button" role="tab" data-tab="progress" aria-selected="${initTab==="progress"}">${ic("target","ic-xs")} ${tr("متابعة التقدّم","Ma progression")}</button>
+          <button type="button" role="tab" data-tab="settings" aria-selected="${initTab==="settings"}">${ic("settings","ic-xs")} ${tr("الإعدادات وملفي","Paramètres & Profil")}</button>
         </div>
       </section>
 
       <div id="view-progress"${initTab==="progress"?"":' class="hidden"'}>
         <section class="prog-grid" aria-label="${tr("ملخص التقدم","Résumé de progression")}">
           <div class="prog-card">
-            <div class="pc-top"><span class="chip ${p===100?"green":"blue"}">🗂️ ${tr("الأوراق الإدارية","Papiers prêts")}</span><span class="pc-val">${p}%</span></div>
+            <div class="pc-top"><span class="chip ${p===100?"green":"blue"}">${ic("folder","ic-xs")} ${tr("الأوراق الإدارية","Papiers prêts")}</span><span class="pc-val">${p}%</span></div>
             <div class="pbar${p===100?" done":""}"><i style="width:${p}%"></i></div>
             <p class="muted" style="margin-top:8px">${tr(`${docsDone} من ${docsTotal} وثيقة جاهزة`,`${docsDone} / ${docsTotal} pièces prêtes`)}</p>
             <a class="more" href="papiers.html">${tr("تتبّع أوراقي ←","Gérer mes papiers →")}</a>
@@ -106,13 +108,13 @@
           <div class="c7 stack">
             ${study?`<section class="card" id="chs"></section>`:`<section class="card"><h3 class="t">${tr("فرص مسار الإجازة","Opportunités Licence")}</h3><p class="sm">${tr("استكشف المناظرات الوطنية، البرامج الهندسية، والمنح الدولية المفتوحة لمستواك.","Explorez les concours d'ingénieurs, bourses internationales et concours publics adaptés à la Licence.")}</p><p style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px"><a class="btn" href="actualites.html#ingenieur">${tr("من الإجازة للهندسة","Licence → Ingénieur")}</a><a class="btn sec" href="actualites.html#etranger">${tr("القراية في الخارج","Études à l'étranger")}</a><a class="btn sec" href="actualites.html#securite">${tr("مناظرات الأمن","Concours sécurité")}</a></p></section>`}
             <section class="card"><h3 class="t">${tr("نتائجي وتوصياتي","Mes résultats & recommandations")}</h3>
-              ${tt?`<div class="rrow"><h4>📊 ${tt}</h4>${t?topHtml(t.top,L,eligibleMap):`<p class="muted">${tr("مازال ما عملتش الاختبار.","Vous n'avez pas encore passé le test.")}</p><a class="btn" style="margin-top:10px" href="niveau.html">${tr("اعمل الاختبار","Passer le test")}</a>`}</div>`:""}
-              <div class="rrow"><h4>🧭 ${tr("ميولي المهنية RIASEC","Profil d'intérêts RIASEC")}</h4>${interestSectionHtml}</div>
+              ${tt?`<div class="rrow"><h4>${ic("target","ic-xs")} ${tt}</h4>${t?topHtml(t.top,L,eligibleMap):`<p class="muted">${tr("مازال ما عملتش الاختبار.","Vous n'avez pas encore passé le test.")}</p><a class="btn" style="margin-top:10px" href="niveau.html">${tr("اعمل الاختبار","Passer le test")}</a>`}</div>`:""}
+              <div class="rrow"><h4>${ic("compass","ic-xs")} ${tr("ميولي المهنية RIASEC","Profil d'intérêts RIASEC")}</h4>${interestSectionHtml}</div>
             </section>
           </div>
           <div class="c5 stack">
             <section class="card">
-              <div class="ct"><h3 class="t" style="margin:0">📅 ${tr("الروزنامة والآجال","Calendrier & Échéances")}</h3><a class="link" href="actualites.html">${tr("الكل ←","Tout voir →")}</a></div>
+              <div class="ct"><h3 class="t" style="margin:0">${ic("calendar","ic-xs")} ${tr("الروزنامة والآجال","Calendrier & Échéances")}</h3><a class="link" href="actualites.html">${tr("الكل ←","Tout voir →")}</a></div>
               <div class="cal-head"><button type="button" class="iconbtn" id="prev" aria-label="${tr("الشهر اللي فات","Mois précédent")}">${ic(isFr()?"chevL":"chevR")}</button><strong id="mois"></strong><button type="button" class="iconbtn" id="next" aria-label="${tr("الشهر الجاي","Mois suivant")}">${ic(isFr()?"chevR":"chevL")}</button></div>
               <div id="cal" class="cal"></div>
               <h4 style="margin:18px 0 6px;font-size:15px">${tr("الآجال المحفوظة","Échéances enregistrées")}</h4>
@@ -125,8 +127,8 @@
       <div id="view-settings"${initTab==="settings"?"":' class="hidden"'}>
         <div class="g12">
           <div class="c7 stack">
-            ${study?`<section class="card" id="prof"><h3 class="t" style="margin-bottom:10px">🎓 ${tr("معطياتي الدراسية","Mon dossier scolaire")}</h3><div id="pf"></div><p style="margin-top:16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap"><button type="button" class="btn" id="psave">${tr("سجّل معطياتي","Enregistrer le dossier")}</button><span id="pok" class="ok-msg"></span></p></section>`:""}
-            <section class="card"><h3 class="t" style="margin-bottom:10px">👤 ${tr("معلوماتي الشخصية","Informations personnelles")}</h3>
+            ${study?`<section class="card" id="prof"><h3 class="t" style="margin-bottom:10px">${ic("book","ic-xs")} ${tr("معطياتي الدراسية","Mon dossier scolaire")}</h3><div id="pf"></div><p style="margin-top:16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap"><button type="button" class="btn" id="psave">${tr("سجّل معطياتي","Enregistrer le dossier")}</button><span id="pok" class="ok-msg"></span></p></section>`:""}
+            <section class="card"><h3 class="t" style="margin-bottom:10px">${ic("user","ic-xs")} ${tr("معلوماتي الشخصية","Informations personnelles")}</h3>
               <div class="f2">
                 <div><label for="i-nom">${tr("اللقب","Nom")}</label><input type="text" id="i-nom" value="${esc(me.nom)}"></div>
                 <div><label for="i-prenom">${tr("الإسم","Prénom")}</label><input type="text" id="i-prenom" value="${esc(me.prenom)}"></div>
@@ -134,7 +136,7 @@
               </div>
               <p style="margin-top:18px;display:flex;gap:12px;align-items:center;flex-wrap:wrap"><button type="button" class="btn" id="save">${tr("سجّل التبديلات","Enregistrer")}</button><span id="ok" class="ok-msg"></span></p>
             </section>
-            <section class="card"><h3 class="t" style="margin-bottom:10px">🔑 ${tr("تغيير كلمة السر","Changer le mot de passe")}</h3>
+            <section class="card"><h3 class="t" style="margin-bottom:10px">${ic("key","ic-xs")} ${tr("تغيير كلمة السر","Changer le mot de passe")}</h3>
               <label for="cp-old">${tr("كلمة السر الحالية","Mot de passe actuel")}</label><input type="password" id="cp-old" autocomplete="current-password">
               <div class="f2">
                 <div><label for="cp-new">${tr("كلمة السر الجديدة (6+ حروف)","Nouveau mot de passe (6+ car.)")}</label><input type="password" id="cp-new" autocomplete="new-password"></div>
@@ -145,14 +147,14 @@
           </div>
           <div class="c5 stack">
             <section class="card">
-              <h3 class="t" style="margin-bottom:10px">⚙️ ${tr("حسابي والجلسة","Compte & Session")}</h3>
-              <p class="sm"><strong>${tr("اسم المستخدم :","Identifiant :")}</strong> <bdi>@${esc(me.pseudo)}</bdi></p>
+              <h3 class="t" style="margin-bottom:10px">${ic("settings","ic-xs")} ${tr("حسابي والجلسة","Compte & Session")}</h3>
+              <p class="sm"><strong>${tr("البريد الإلكتروني :","E-mail :")}</strong> <bdi>${esc(me.email||me.pseudo)}</bdi></p>
               <p class="sm"><strong>${tr("المستوى :","Niveau :")}</strong> ${LV[L]||""}</p>
               <p class="sm"><strong>${tr("تاريخ الإنشاء :","Créé le :")}</strong> ${bd(me.created||"—")}</p>
               <p class="sm"><strong>${tr("نصائح مقروءة :","Conseils lus :")}</strong> ${readCount} / ${tips.length}</p>
               <div style="margin-top:18px;display:flex;flex-direction:column;gap:10px">
-                <button type="button" class="btn out" id="out">${tr("اخرج من الحساب","Se déconnecter")}</button>
-                <button type="button" class="btn lnk" id="del">${tr("امسح حسابي","Supprimer mon compte")}</button>
+                <button type="button" class="btn out" id="out">${ic("logout","ic-xs")} ${tr("اخرج من الحساب","Se déconnecter")}</button>
+                <button type="button" class="btn lnk" id="del">${ic("trash","ic-xs")} ${tr("امسح حسابي","Supprimer mon compte")}</button>
               </div>
             </section>
           </div>
@@ -231,13 +233,13 @@
       try{
         await Auth.changePassword(oldPw,newPw);
         $("#cp-old").value="";$("#cp-new").value="";$("#cp-new2").value="";
-        msg.className="ok-msg";msg.textContent=tr("تمّ تغيير كلمة السر بنجاح ✓","Mot de passe modifié avec succès ✓");
+        msg.className="ok-msg";msg.textContent=tr("تمّ تغيير كلمة السر بنجاح","Mot de passe modifié avec succès");
       }catch(e){msg.className="err";msg.textContent=e.message||tr("تعذّر تغيير كلمة السر.","Impossible de modifier le mot de passe.");}
       finally{btn.disabled=false;}
     };
-    $("#out").onclick=async()=>{if(await confirmBox({title:tr("تحب تخرج من حسابك؟","Se déconnecter ?"),text:tr("ما تخافش، حسابك ومعلوماتك باقيين محفوظين.","Vos données et votre progression restent sauvegardées."),yes:tr("إي، اخرج","Oui, me déconnecter")})){Auth.logout();location.href="index.html"}};
+    $("#out").onclick=async()=>{if(await confirmBox({icon:"logout",title:tr("تحب تخرج من حسابك؟","Se déconnecter ?"),text:tr("ما تخافش، حسابك ومعلوماتك باقيين محفوظين.","Vos données et votre progression restent sauvegardées."),yes:tr("إي، اخرج","Oui, me déconnecter")})){Auth.logout();location.href="index.html"}};
     $("#del").onclick=async()=>{
-      if(await confirmBox({icon:"🗑️",title:tr("تحب تمسح حسابك؟","Supprimer votre compte ?"),text:tr("باش تتمسح كل معلوماتك نهائيا (النتائج، الرغبات، الأوراق والآجال).","Toutes vos données (résultats, vœux, papiers et échéances) seront définitivement supprimées."),yes:tr("إي، امسح","Oui, supprimer")})){
+      if(await confirmBox({icon:"trash",title:tr("تحب تمسح حسابك؟","Supprimer votre compte ?"),text:tr("باش تتمسح كل معلوماتك نهائيا (النتائج، الرغبات، الأوراق والآجال).","Toutes vos données (résultats, vœux, papiers et échéances) seront définitivement supprimées."),yes:tr("إي، امسح","Oui, supprimer")})){
         try{await Auth.remove();location.href="index.html";}
         catch(e){fail(e);}
       }

@@ -1,11 +1,11 @@
 (async()=>{
   if(isFr()){
-    $("#news-h").textContent="Actualités & Opportunités 📰";
+    $("#news-h").textContent="Actualités & Opportunités";
     $("#q").placeholder="Rechercher une offre ou un concours";
     $("#q").setAttribute("aria-label","Rechercher une offre ou un concours");
     $("#open-lbl").textContent="Offres ouvertes uniquement";
     $("#mine-lbl").textContent="Adaptées à mon niveau";
-    const pNames={all:"Toutes",etranger:"Études à l'étranger",ingenieur:"Licence → Ingénieur",securite:"Concours de sécurité",urgent:"Urgent 🚨"};
+    const pNames={all:"Toutes",etranger:"Études à l'étranger",ingenieur:"Licence → Ingénieur",securite:"Concours de sécurité",urgent:"Urgent"};
     document.querySelectorAll(".pill-b").forEach(b=>{if(pNames[b.dataset.cat])b.textContent=pNames[b.dataset.cat];});
   }
   const CATS=isFr()

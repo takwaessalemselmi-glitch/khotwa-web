@@ -1,4 +1,6 @@
 (async()=>{
+  document.querySelectorAll(".tile2[data-ic]").forEach(el=>{el.innerHTML=ic(el.dataset.ic)});
+  $("#riasec-chip").innerHTML=`${ic("compass")} <span>${tr("اختبار الميول المهنية RIASEC","Test d'intérêts RIASEC")}</span>`;
   if(isFr()){
     $("#hero-h").textContent="Trouve ta voie sans stress.";
     $("#hero-p").textContent="Passe le test d'orientation, organise tes démarches administratives étape par étape et profite des conseils d'étudiants.";
@@ -14,14 +16,13 @@
       const [h,p]=cards[a.dataset.l]||[];
       if(h){a.querySelector("h4").textContent=h;a.querySelector("p").textContent=p;a.querySelector(".more").textContent="Explorer le guide →";}
     });
-    $("#riasec-chip").textContent="🧭 Test d'intérêts RIASEC";
     $("#riasec-h").textContent="Test de Holland (RIASEC) : découvre ton profil et tes filières";
   }
   const box=$("#qs");
   box.innerHTML=`<p class="muted">${tr("نحمّلو في الاختبار…","Chargement du test…")}</p>`;
   try{
     const me=await Auth.sync();
-    $("#greet").textContent=me?tr("مرحبا، "+me.prenom+" 👋","Bienvenue, "+me.prenom+" 👋"):tr("مرحبا بيك 👋","Bienvenue 👋");
+    $("#greet").textContent=me?tr("مرحبا، "+me.prenom,"Bienvenue, "+me.prenom):tr("مرحبا بيك","Bienvenue");
     $("#levels-sec").classList.toggle("hidden",!!me);
     $("#extra").classList.toggle("hidden",!me);
     if(me){$("#cta span").textContent=tr("كمّل مسارك","Continuer mon parcours");}
@@ -33,10 +34,12 @@
       const n=open[0];
       $("#urgent").innerHTML=n?(()=>{const d=daysLeft(n.deadline),u=d<=7;return `<div class="card${u?" urgent":""}" style="height:100%;display:flex;flex-direction:column;justify-content:space-between"><div><div class="ct"><span class="chip ${u?"red":"amber"}">${u?tr("عاجل","Urgent"):tr("أقرب أجل","Prochaine échéance")} · ${CATN[n.cat]||""}</span><span class="dl-t">${ic("clock")} ${left(d)}</span></div><h3 class="t">${esc(n.title)}</h3><p class="sm">${esc(n.summary)}</p><p class="muted">${tr("آخر أجل : ","Échéance : ")}${bd(n.deadline)}</p></div><div class="cf"><a class="link" href="actualites.html#${encodeURIComponent(n.cat)}">${tr("تفاصيل الخبر ←","Détails →")}</a><a class="link" href="papiers.html">${tr("حضّر أوراقك","Préparer mes papiers")}</a></div></div>`})()
         :`<div class="card"><p class="muted">${tr("ما فماش آجال قريبة لمستواك.","Aucune échéance proche pour ton niveau.")}</p></div>`;
-      if(tipsRaw.length){
-        const wk=Math.floor((Date.now()-new Date(new Date().getFullYear(),0,1))/6048e5),tp=trTip(tipsRaw[wk%tipsRaw.length]);
+      const levelTips=tipsRaw.filter(t=>!t.levels||t.levels.includes(me.level));
+      const pool=levelTips.length?levelTips:tipsRaw;
+      if(pool.length){
+        const wk=Math.floor((Date.now()-new Date(new Date().getFullYear(),0,1))/6048e5),tp=trTip(pool[wk%pool.length]);
         const first=(tp.body||[]).find(l=>!l.startsWith("## "))||"",lead=first.length>140?first.slice(0,140)+"…":first;
-        $("#tipc").innerHTML=`<div class="card" style="height:100%;display:flex;flex-direction:column;justify-content:space-between"><div><div class="ct"><span class="chip amber">💡 ${tr("نصيحة الأسبوع","Conseil de la semaine")}</span><span style="font-size:26px">${esc(tp.emoji)}</span></div><h3 class="t">${esc(tp.title)}</h3><p class="sm">${esc(lead)}</p></div><div class="cf"><a class="btn sec" href="astuces.html#${tp.id}">${tr("اقرا المقال كامل","Lire l'article")} ${ic("arrow")}</a><span class="muted">${tr("قراءة : ","Lecture : ")}${readMin(tp)}</span></div></div>`;
+        $("#tipc").innerHTML=`<div class="card" style="height:100%;display:flex;flex-direction:column;justify-content:space-between"><div><div class="ct"><span class="chip amber">${ic("bulb")} ${tr("نصيحة الأسبوع","Conseil de la semaine")}</span><span class="tile">${ic(TIP_ICON[tp.id]||"bulb")}</span></div><h3 class="t">${esc(tp.title)}</h3><p class="sm">${esc(lead)}</p></div><div class="cf"><a class="btn sec" href="astuces.html#${tp.id}">${tr("اقرا المقال كامل","Lire l'article")} ${ic("arrow")}</a><span class="muted">${tr("قراءة : ","Lecture : ")}${readMin(tp)}</span></div></div>`;
       }else{
         $("#tipc").innerHTML=`<div class="card"><p class="muted">${tr("ما فماش نصائح متاحة توّا.","Aucun conseil disponible pour le moment.")}</p></div>`;
       }

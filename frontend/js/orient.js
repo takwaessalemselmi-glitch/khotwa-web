@@ -14,7 +14,7 @@ const bacLine=s=>s.T==null?"":(isFr()
 const prepaLine=s=>s.rank==null?"":(isFr()
   ?`Rang <bdi>#${s.rank}</bdi> · Dernier admis <bdi>#${s.last}</bdi>${s.est?" (est.)":""} · <bdi>${s.places}</bdi> places`
   :`ترتيبك <bdi>#${s.rank}</bdi> · آخر مقبول <bdi>#${s.last}</bdi>${s.est?" (تقديري)":""} · <bdi>${s.places}</bdi> مقعد`);
-const PREP=isFr()?I18N_FR.prep:{MP:"رياضيات-فيزياء (MP)",PC:"فيزياء-كيمياء (PC)",PT:"فيزياء-تكنولوجيا (PT)"};
+const PREP=isFr()?I18N_FR.prep:{MP:"رياضيات-فيزياء (MP)",PC:"فيزياء-كيمياء (PC)",PT:"فيزياء-تكنولوجيا (PT)",BG:"البيولوجيا والجيولوجيا (BG)"};
 const r2=x=>Math.round(x*100)/100;
 const fgOf=(sec,g)=>r2(Object.entries(sec.fg).reduce((a,[k,c])=>a+(+g[k]||0)*c,0));
 const stChip=s=>`<span class="chip ${ST[s.k][1]}">${ST[s.k][0]}</span>`;

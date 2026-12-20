@@ -15,35 +15,91 @@
   <img class="auth-logo" src="assets/logo.jpg" alt="Khotwa خطوة">
   <p class="sub center" id="auth-sub">رفيقك في التوجيه والحياة الجامعية</p>
   <div class="seg" role="group" aria-label="اختار شنوة تحب تعمل"><button type="button" data-w="inscription" id="tab-ins">تسجيل جديد</button><button type="button" data-w="connexion" id="tab-cnx">الدخول</button></div>
-  <p class="muted center" id="auth-note">من غير إيميل وشبكة اجتماعية: اسم مستخدم وكلمة سر يكفيو.</p>
-  <form id="f-inscription" novalidate>
-    <div class="f2"><div><label for="s-nom" id="l-nom">اللقب</label><input type="text" id="s-nom" autocomplete="family-name"></div><div><label for="s-prenom" id="l-prenom">الإسم</label><input type="text" id="s-prenom" autocomplete="given-name"></div></div>
-    <div class="f2"><div><label for="s-age" id="l-age">العمر</label><input type="number" id="s-age" min="14" max="60"></div><div><label for="s-lvl" id="l-lvl">مستواك</label><select id="s-lvl"><option value="bac">الباك (حاصل جديد)</option><option value="prepa">التحضيرية (Prépa)</option><option value="licence">الإجازة (Licence)</option></select></div></div>
-    <div id="lv-box" style="margin-top:14px"></div>
-    <label for="s-pseudo" id="l-pseudo">اسم المستخدم (حروف لاتينية)</label><input type="text" id="s-pseudo" autocomplete="username">
-    <label for="s-pw" id="l-pw">كلمة السر (6 حروف على الأقل)</label><input type="password" id="s-pw" autocomplete="new-password">
-    <label for="s-pw2" id="l-pw2">أكّد كلمة السر</label><input type="password" id="s-pw2" autocomplete="new-password">
-    <p id="s-err" class="alert" aria-live="polite"></p>
-    <button class="btn full" type="submit" id="s-btn" style="padding:14px;margin-top:8px">اعمل حسابي</button>
-  </form>
-  <section id="done" class="hidden"><h2 id="done-h" style="margin-top:18px">حسابك جاهز 🎉</h2><p class="sm" id="done-p" style="margin-top:6px">سجّل كود الاسترجاع هذا. باش يخدمك كان تنسى كلمة السر وتحب ترجّع حسابك، وما يظهرش مرة أخرى.</p><p class="code" id="code"></p><a class="btn full" id="done-btn" href="dashboard.html">سجّلت الكود</a></section>
+
+  <!-- Step-by-step Inscription -->
+  <div id="ins-wrap">
+    <div class="stepper" id="stepper" aria-label="مراحل التسجيل">
+      <div class="stp active" data-s="1"><b>1</b><span id="st-1">الحساب</span></div>
+      <div class="stp-line"></div>
+      <div class="stp" data-s="2"><b>2</b><span id="st-2">المستوى</span></div>
+      <div class="stp-line"></div>
+      <div class="stp" data-s="3"><b>3</b><span id="st-3">التأكيد</span></div>
+    </div>
+
+    <form id="f-step1" novalidate>
+      <div class="f2">
+        <div><label for="s-nom" id="l-nom">اللقب</label><input type="text" id="s-nom" autocomplete="family-name"></div>
+        <div><label for="s-prenom" id="l-prenom">الإسم</label><input type="text" id="s-prenom" autocomplete="given-name"></div>
+      </div>
+      <div class="f2">
+        <div><label for="s-age" id="l-age">العمر</label><input type="number" id="s-age" min="14" max="60"></div>
+        <div><label for="s-email" id="l-email">البريد الإلكتروني</label><input type="email" id="s-email" autocomplete="email" placeholder="nom@exemple.tn" dir="ltr"></div>
+      </div>
+      <label for="s-pw" id="l-pw">كلمة السر (6 حروف على الأقل)</label><input type="password" id="s-pw" autocomplete="new-password">
+      <label for="s-pw2" id="l-pw2">أكّد كلمة السر</label><input type="password" id="s-pw2" autocomplete="new-password">
+      <p id="s1-err" class="alert" aria-live="polite"></p>
+      <button class="btn full" type="submit" id="s1-next" style="padding:13px;margin-top:10px">التالي</button>
+    </form>
+
+    <form id="f-step2" class="hidden" novalidate>
+      <label for="s-lvl" id="l-lvl">مستواك الدراسي</label>
+      <select id="s-lvl"><option value="bac">الباك (حاصل جديد)</option><option value="prepa">التحضيرية (Prépa)</option><option value="licence">الإجازة (Licence)</option></select>
+      <div id="lv-box" style="margin-top:14px"></div>
+      <p id="s2-err" class="alert" aria-live="polite"></p>
+      <div class="step-btns">
+        <button class="btn sec" type="button" id="s2-back">رجوع</button>
+        <button class="btn" type="submit" id="s2-next">ابعث كود التأكيد</button>
+      </div>
+    </form>
+
+    <form id="f-step3" class="hidden" novalidate>
+      <p class="sm center" id="s3-info"></p>
+      <label for="s-otp" id="l-otp">كود التثبّت (6 أرقام)</label>
+      <input type="text" id="s-otp" inputmode="numeric" maxlength="6" placeholder="123456" dir="ltr" class="otp-input">
+      <p id="s3-err" class="alert" aria-live="polite"></p>
+      <div class="step-btns">
+        <button class="btn sec" type="button" id="s3-back">رجوع</button>
+        <button class="btn" type="submit" id="s3-verify">أكّد واعمل حسابي</button>
+      </div>
+      <div class="resend-row">
+        <button type="button" class="link" id="s3-resend">عاود ابعث الكود</button>
+        <span class="muted" id="s3-left"></span>
+      </div>
+    </form>
+  </div>
+
+  <!-- Connexion (Email + Password only, NO OTP) -->
   <form id="f-connexion" class="hidden" novalidate>
-    <label for="c-pseudo" id="lc-pseudo">اسم المستخدم</label><input type="text" id="c-pseudo" autocomplete="username">
+    <label for="c-email" id="lc-email">البريد الإلكتروني</label><input type="email" id="c-email" autocomplete="email" placeholder="nom@exemple.tn" dir="ltr">
     <label for="c-pw" id="lc-pw">كلمة السر</label><input type="password" id="c-pw" autocomplete="current-password">
     <p id="c-err" class="alert" aria-live="polite"></p>
-    <button class="btn full" type="submit" id="c-btn" style="padding:14px;margin-top:8px">ادخل</button>
-    <p class="center" style="margin-top:12px"><button type="button" class="link" id="forgot-btn">نسيت كلمة السر؟ استرجع حسابك</button></p>
+    <button class="btn full" type="submit" id="c-btn" style="padding:13px;margin-top:8px">ادخل</button>
+    <p class="center" style="margin-top:12px"><button type="button" class="link" id="forgot-btn">نسيت كلمة السر؟</button></p>
   </form>
+
+  <!-- Forgot Password with Email OTP (max 3 resends) -->
   <form id="f-reset" class="hidden" novalidate>
-    <p class="sm center" id="r-info" style="margin-top:12px">أدخل اسم المستخدم وكود الاسترجاع (KH-XXXX-XXXX) باش تبدّل كلمة السر.</p>
-    <label for="r-pseudo" id="lr-pseudo">اسم المستخدم</label><input type="text" id="r-pseudo" autocomplete="username">
-    <label for="r-code" id="lr-code">كود الاسترجاع</label><input type="text" id="r-code" placeholder="KH-XXXX-XXXX" dir="ltr">
-    <label for="r-pw" id="lr-pw">كلمة السر الجديدة (6 حروف على الأقل)</label><input type="password" id="r-pw" autocomplete="new-password">
-    <label for="r-pw2" id="lr-pw2">أكّد كلمة السر الجديدة</label><input type="password" id="r-pw2" autocomplete="new-password">
+    <p class="sm center" id="r-info" style="margin-top:12px">أدخل بريدك الإلكتروني باش نبعثولك كود استرجاع كلمة السر.</p>
+    <label for="r-email" id="lr-email">البريد الإلكتروني</label>
+    <div class="addrow" style="margin-top:0">
+      <input type="email" id="r-email" autocomplete="email" placeholder="nom@exemple.tn" dir="ltr" style="flex:1">
+      <button type="button" class="btn sec" id="r-send">ابعث الكود</button>
+    </div>
+    <div id="r-step2" class="hidden">
+      <label for="r-otp" id="lr-otp">كود التثبّت (6 أرقام)</label>
+      <input type="text" id="r-otp" inputmode="numeric" maxlength="6" placeholder="123456" dir="ltr" class="otp-input">
+      <div class="resend-row">
+        <button type="button" class="link" id="r-resend">عاود ابعث الكود</button>
+        <span class="muted" id="r-left"></span>
+      </div>
+      <label for="r-pw" id="lr-pw">كلمة السر الجديدة (6 حروف على الأقل)</label><input type="password" id="r-pw" autocomplete="new-password">
+      <label for="r-pw2" id="lr-pw2">أكّد كلمة السر الجديدة</label><input type="password" id="r-pw2" autocomplete="new-password">
+      <button class="btn full" type="submit" id="r-btn" style="padding:13px;margin-top:10px">بدّل كلمة السر وادخل</button>
+    </div>
     <p id="r-err" class="alert" aria-live="polite"></p>
-    <button class="btn full" type="submit" id="r-btn" style="padding:14px;margin-top:8px">بدّل كلمة السر وادخل</button>
     <p class="center" style="margin-top:12px"><button type="button" class="link" id="back-cnx">← رجوع لتسجيل الدخول</button></p>
   </form>
+
   <p class="center" style="margin-top:20px"><a class="link" id="guest-lnk" href="index.html">تصفّح من غير حساب ←</a></p>
 </div></main>
 <script src="js/api.js"></script>

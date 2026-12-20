@@ -1,4 +1,4 @@
-const API=(location.port==="3001"&&location.protocol.startsWith("http"))?location.origin:"http://localhost:3001";
+const API=location.protocol.startsWith("http")?location.origin:"http://localhost:3001";
 async function api(path,method="GET",body){
   const opts={method};
   if(body!==undefined){

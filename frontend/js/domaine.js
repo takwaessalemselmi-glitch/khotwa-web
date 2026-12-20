@@ -26,10 +26,11 @@
       let rows=items.map(x=>({x,s:prof?(bac?bacStatus(x,u,secs,regs):prepaStatus(x,u)):null}));
       if(prof)rows.sort((a,b)=>ORD[a.s.k]-ORD[b.s.k]||((b.s.diff!=null?b.s.diff:b.s.last-b.s.rank)-(a.s.diff!=null?a.s.diff:a.s.last-a.s.rank)));
       else rows.sort((a,b)=>(bac?fTitle(a.x):sTitle(a.x)).localeCompare(bac?fTitle(b.x):sTitle(b.x)));
-      const cnt={};rows.forEach(r=>{if(r.s)cnt[r.s.k]=(cnt[r.s.k]||0)+1});
+      const cnt={};rows.forEach(r=>{if(r.s&&r.s.k!=="na")cnt[r.s.k]=(cnt[r.s.k]||0)+1});
 
       const needle=fq.trim().toLowerCase();
       const filtered=rows.filter(({x,s})=>{
+        if(prof&&s&&s.k==="na"&&fStat!=="na")return false;
         if(isAll&&fDom!=="all"){
           if(bac?x.domain!==fDom:!(x.domains||[]).includes(fDom))return false;
         }
@@ -71,10 +72,11 @@
 
       const backHref=me?"niveau.html":"niveau.html?l="+lvl;
       const altHref=isAll?null:`domaine.html?l=${lvl}`;
+      const eligibleTotal=prof?rows.filter(r=>!r.s||r.s.k!=="na").length:rows.length;
       const existingQ=$("#dom-q"),hadFocus=existingQ&&document.activeElement===existingQ,selPos=hadFocus?existingQ.selectionStart:null;
 
       box.innerHTML=`<p style="display:flex;gap:10px;flex-wrap:wrap;justify-content:space-between;align-items:center"><a class="btn sec" href="${backHref}">${tr("→ رجوع للنتائج","← Retour aux résultats")}</a>${altHref?`<a class="link" href="${altHref}">${tr("تصفّح كل الشعب والاختصاصات","Voir toutes les filières")}</a>`:""}</p>
-        <section class="card"><div class="ct"><span class="chip">${LV[lvl]}</span><span class="muted">${filtered.length} / ${rows.length}</span></div><h2>${esc(info.nom)}</h2><p class="sm" style="margin-top:8px">${esc(info.desc)}</p>${isAll?"":`<p class="muted"><strong>${tr("المهن : ","Métiers : ")}</strong>${esc(info.metiers)}</p>`}${prof&&rows.length?`<div class="sumrow">${Object.entries(cnt).sort((a,b)=>ORD[a[0]]-ORD[b[0]]).map(([k,n])=>`<span class="chip ${ST[k][1]}">${ST[k][0]} : ${n}</span>`).join("")}</div>`:""}
+        <section class="card"><div class="ct"><span class="chip">${LV[lvl]}</span><span class="muted">${filtered.length} / ${eligibleTotal}</span></div><h2>${esc(info.nom)}</h2><p class="sm" style="margin-top:8px">${esc(info.desc)}</p>${isAll?"":`<p class="muted"><strong>${tr("المهن : ","Métiers : ")}</strong>${esc(info.metiers)}</p>`}${prof&&rows.length?`<div class="sumrow">${Object.entries(cnt).sort((a,b)=>ORD[a[0]]-ORD[b[0]]).map(([k,n])=>`<span class="chip ${ST[k][1]}">${ST[k][0]} : ${n}</span>`).join("")}</div>`:""}
         <div class="dom-filters">
           <input type="search" id="dom-q" value="${esc(fq)}" placeholder="${tr("لوّج بالاسم ولا المؤسسة…","Rechercher par filière ou établissement…")}" aria-label="${tr("بحث","Rechercher")}">
           ${isAll?`<select id="dom-d" aria-label="${tr("المجال","Domaine")}"><option value="all">${tr("كل المجالات","Tous les domaines")}</option>${domOpts}</select>`:""}
